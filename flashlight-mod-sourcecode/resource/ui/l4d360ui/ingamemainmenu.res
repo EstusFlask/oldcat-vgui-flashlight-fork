@@ -1,0 +1,1694 @@
+"resource/UI/InGameMainMenu.res"
+// Urik: 16x10 16x9 & non-wide ready
+// This mod should support tripple-monitor 48:9 & 48:10 modes, but not fully tested.
+{
+	"InGameMainMenu"
+	{
+		"ControlName"			"Frame"
+		"fieldName"				"InGameMainMenu"
+		"xpos"					"0"
+		"ypos"					"0"
+		"wide"					"f0"
+		"tall"					"f0"
+		"autoResize"			"0"
+		"pinCorner"				"0"
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"PaintBackgroundType"	"0"
+	}		
+	"PnlBackground_tweaks1"
+	{
+		"ControlName"		"EditablePanel"
+		"fieldName"			"PnlBackground_tweaks1"
+		"xpos"				"c-326"	[$WIN32WIDE]
+		"xpos"				"100"	[!$WIN32WIDE]
+		"ypos"				"94"
+		"zpos"				"0"
+		"wide"				"602"	[$WIN32WIDE]
+		"wide"				"392"	[!$WIN32WIDE]
+		"tall"				"28"
+		"visible"			"1"			
+		"enabled"			"1"
+		"bgcolor_override"	"0 0 0 0"
+		"PaintBackgroundType"	"0"
+		"PnlBackground_tweaks2"
+		{
+			"ControlName"		"EditablePanel"
+			"fieldName"			"PnlBackground_tweaks2"
+			"xpos"				"-10"
+			"ypos"				"0"
+			"zpos"				"0"
+			"wide"				"602"	[$WIN32WIDE]
+			"wide"				"420"	[!$WIN32WIDE]
+			"tall"				"28"
+			"visible"			"1"			
+			"enabled"			"1"
+			"bgcolor_override"	"0 0 0 167"
+			"PaintBackgroundType"	"3"
+		}
+	}	
+	"PnlBackground_main"
+	{
+		"ControlName"		"EditablePanel"
+		"fieldName"			"PnlBackground_main"
+		"xpos"				"0"
+		"ypos"				"94"
+		"zpos"				"-1"
+		"wide"				"f0"
+		"tall"				"280"
+		"visible"			"1"			
+		"enabled"			"1"
+		"bgcolor_override"	"0 0 0 167"
+		"PaintBackgroundType"	"0"
+	}
+	"PnlBackground_Sliders"
+	{
+		"ControlName"		"EditablePanel"
+		"fieldName"			"PnlBackground_Sliders"
+		"xpos"				"c266"	[$WIN32WIDE]
+		"xpos"				"r118"	[!$WIN32WIDE]
+		"ypos"				"94"
+		"zpos"				"1"
+		"wide"				"f0"
+		"tall"				"280"
+		"visible"			"1"			
+		"enabled"			"1"
+		"bgcolor_override"	"0 0 0 167"
+		"PaintBackgroundType"	"0"
+	}
+	"DrpCrosshair"
+	{
+		"ControlName"		"DropDownMenu"
+		"fieldName"			"DrpCrosshair"
+		"xpos"				"c-316"	[$WIN32WIDE]
+		"xpos"				"100"	[!$WIN32WIDE]
+		"ypos"				"100"//buttons_ypos
+		"zpos"				"3"
+		"wide"				"60"
+		"tall"				"15"
+		"visible"			"1"
+		"enabled"			"1"
+		"usetitlesafe"		"0"
+		"tabPosition"		"0"
+		//"bgcolor_override"		"0 0 0 128"//q_buttons_bgcolor
+		"navLeft"				"DrpPrecisionAssist"
+		"navRight"				"DrpNetGraph"
+		"navUp"				"BtnExitToMainMenu"
+		"navDown"			"BtnReturnToGame"
+		//button and label
+		"BtnDropButton"
+		{
+			"ControlName"				"L4D360HybridButton"
+			"fieldName"					"BtnDropButton"
+			"xpos"						"0"
+			"ypos"						"0"
+			"zpos"						"3"
+			"wide"						"60"
+			"wideatopen"				"0"//wideatopen
+			"tall"						"15"
+			"autoResize"				"1"
+			"pinCorner"					"0"
+			"visible"					"1"
+			"enabled"					"1"
+			"tabPosition"				"1"
+			"AllCaps"					"1"
+			"textalignment"				"center"
+			"labelText"					"准星设置" [!$RUSSIAN]
+			"tooltiptext"				""
+			"style"					"SmallButton"
+			"command"					"FlmCrosshair"
+			"ActivationType"			"0"
+			"OnlyActiveUser"			"1"
+		}
+	}
+	"DrpNetGraph"
+	{
+		"ControlName"		"DropDownMenu"
+		"fieldName"			"DrpNetGraph"
+		"xpos"				"c-246"	[$WIN32WIDE]
+		"xpos"				"160"	[!$WIN32WIDE]
+		"ypos"				"100"//buttons_ypos
+		"zpos"				"3"
+		"wide"				"60"
+		"tall"				"15"
+		"visible"			"1"
+		"enabled"			"1"
+		"usetitlesafe"		"0"
+		"tabPosition"		"0"
+		//"bgcolor_override"		"0 0 0 128"//q_buttons_bgcolor
+		"navLeft"				"DrpCrosshair"
+		"navRight"				"DrpSplitScreenMode"
+		"navUp"				"BtnExitToMainMenu"
+		"navDown"			"BtnReturnToGame"
+		//button and label
+		"BtnDropButton"
+		{
+			"ControlName"				"L4D360HybridButton"
+			"fieldName"					"BtnDropButton"
+			"xpos"						"0"
+			"ypos"						"0"
+			"zpos"						"3"
+			"wide"						"60"
+			"wideatopen"				"0"//wideatopen
+			"tall"						"15"
+			"autoResize"				"1"
+			"pinCorner"					"0"
+			"visible"					"1"
+			"enabled"					"1"
+			"tabPosition"				"1"
+			"AllCaps"					"1"
+			"textalignment"				"center"
+			"labelText"					"网络图"
+			"tooltiptext"				""
+		"style"					"SmallButton"
+			"command"					"FlmNetGraph"
+			"ActivationType"			"0"
+			"OnlyActiveUser"			"1"
+		}
+	}		
+	"DrpSplitScreenMode"
+	{
+		"ControlName"		"DropDownMenu"
+		"fieldName"			"DrpSplitScreenMode"
+		"xpos"				"c-166"	[$WIN32WIDE]
+		"xpos"				"220"	[!$WIN32WIDE]
+		"ypos"				"100"//buttons_ypos
+		"zpos"				"3"
+		"wide"				"80"
+		"tall"				"15"
+		// doesn't work unfortunately
+		// "if_split_screen_vertical"
+		// {
+		// "visible"			"1"
+		// "enabled"			"1"
+		// }
+		// "if_split_screen_horizontal"
+		// {
+		// "visible"			"1"
+		// "enabled"			"1"
+		// }
+		"visible"			"1"
+		"enabled"			"1"
+		"usetitlesafe"		"0"
+		"tabPosition"		"0"
+		//"bgcolor_override"		"0 0 0 128"//q_buttons_bgcolor
+		"navLeft"				"DrpNetGraph"
+		"navRight"				"QuickKickPlayer"
+		"navUp"				"BtnExitToMainMenu"
+		"navDown"			"BtnReturnToGame"
+		//button and label
+		"BtnDropButton"
+		{
+			"ControlName"				"L4D360HybridButton"
+			"fieldName"					"BtnDropButton"
+			"xpos"						"0"
+			"ypos"						"0"
+			"zpos"						"3"
+			"wide"						"80"
+			"wideatopen"				"0"//wideatopen
+			"tall"						"15"
+			"autoResize"				"1"
+			"pinCorner"					"0"
+			"visible"					"1"
+			"enabled"					"1"
+			"tabPosition"				"1"
+			"AllCaps"					"1"
+			"textalignment"				"center"
+			"labelText"					"分屏模式"
+			"tooltiptext"				""
+			"style"					"SmallButton"
+			"command"					"FlmSplitScreenMode"
+			"ActivationType"			"0"
+			"OnlyActiveUser"			"1"
+		}
+	}
+	// "ImgKick"
+	// {
+		// "ControlName"			"ImagePanel"
+		// "fieldName"				"ImgKick"
+		// "xpos"					"c-24"	[$WIN32WIDE]
+		// "xpos"					"380"	[!$WIN32WIDE]
+		// "ypos"					"102"
+		// "wide"					"10"
+		// "tall"					"10"
+		// "visible"				"1"
+		// "enabled"				"1"
+		// "image"					"ingamemenu/icon_button_kick"
+		// "scaleimage"				"1"
+		// "zpos"					"2"
+	// }
+	"QuickKickPlayer"
+	{
+		"ControlName"				"L4D360HybridButton"
+		"fieldName"					"QuickKickPlayer"
+		"xpos"					"c-60"	[$WIN32WIDE]
+		"xpos"					"310"	[!$WIN32WIDE]
+		"ypos"						"100"
+		"zpos"						"3"
+		"wide"						"120"
+		"tall"						"20"
+		//"autoResize"				"1"
+		//"pinCorner"					"0"
+		"visible"					"1"
+		"enabled"					"1"
+		//"tabPosition"				"1"
+		"AllCaps"					"1"
+		"textalignment"				"west"
+		"labelText"					"#L4D360UI_BootPlayer"
+		"tooltiptext"				"#L4D360UI_BootPlayer_Tip"
+		"style"					"SmallButton"
+		"command"					"BootPlayer"
+		"ActivationType"			"0"
+		"OnlyActiveUser"			"1"
+		"navLeft"				"DrpSplitScreenMode"
+		"navRight"				"DrpPrecisionAssist"
+		"navUp"				"BtnExitToMainMenu"
+		"navDown"			"BtnReturnToGame"
+		//"Font"					"BlogPostText"
+		//"centerwrap"				"0"
+		//"textalignment"			"center"
+		//"defaultBgColor_override"		"0 0 0 100"
+		//"armedBgColor_override"		"0 0 0 0"
+ 		//"depressedBgColor_override"	"0 0 0 50"
+		// "paintborder"				"0"
+		// "sound_armed"				""
+		// "sound_depressed"			""
+		// "sound_released"			""
+	}
+	"DrpPrecisionAssist"
+	{
+		"ControlName"		"DropDownMenu"
+		"fieldName"			"DrpPrecisionAssist"
+		"xpos"				"c50"	[$WIN32WIDE]
+		"xpos"				"360"	[!$WIN32WIDE]
+		"ypos"				"100"//buttons_ypos
+		"zpos"				"3"
+		"wide"				"60"
+		"tall"				"15"
+		"visible"			"1"
+		"enabled"			"1"
+		"usetitlesafe"		"0"
+		"tabPosition"		"0"
+		//"bgcolor_override"		"0 0 0 128"//q_buttons_bgcolor
+		"navLeft"				"QuickKickPlayer"
+		"navRight"				"DrpCrosshair"
+		"navUp"				"BtnExitToMainMenu"
+		"navDown"			"BtnReturnToGame"
+		//button and label
+		"BtnDropButton"
+		{
+			"ControlName"				"L4D360HybridButton"
+			"fieldName"					"BtnDropButton"
+			"xpos"						"0"
+			"ypos"						"0"
+			"zpos"						"3"
+			"wide"						"60"
+			"wideatopen"				"0"//wideatopen
+			"tall"						"15"
+			"autoResize"				"1"
+			"pinCorner"					"0"
+			"visible"					"1"
+			"enabled"					"1"
+			"tabPosition"				"1"
+			"AllCaps"					"1"
+			"textalignment"				"center"
+			"labelText"					"天气控制" [!$RUSSIAN]
+			"tooltiptext"				""
+			"style"					"SmallButton"
+			"command"					"WeatherControl"
+			"ActivationType"			"0"
+			"OnlyActiveUser"			"1"
+		}
+	}
+	"Time_sec01"
+	{
+		"ControlName"			"ImagePanel"
+		"fieldName"				"Time_sec01"
+		"xpos"					"c366"	[$WIN32WIDE]
+		"xpos"					"r150"	[!$WIN32WIDE]
+		"ypos"					"120"
+		"wide"					"12"
+		"tall"					"24"
+		"visible"				"1"
+		"enabled"				"1"
+		"image"					"ingamemenu/sec01"
+		"scaleimage"				"1"
+		"zpos"					"2"
+	}
+	"Time_sec10"
+	{
+		"ControlName"			"ImagePanel"
+		"fieldName"				"Time_sec10"
+		"xpos"					"c354"	[$WIN32WIDE]
+		"xpos"					"r150"	[!$WIN32WIDE]
+		"ypos"					"120"
+		"wide"					"12"
+		"tall"					"24"
+		"visible"				"1"
+		"enabled"				"1"
+		"image"					"ingamemenu/sec10"
+		"scaleimage"				"1"
+		"zpos"					"2"
+	}
+	"ms"
+	{
+		"ControlName"			"ImagePanel"
+		"fieldName"				"ms"
+		"xpos"					"c342"	[$WIN32WIDE]
+		"xpos"					"r150"	[!$WIN32WIDE]
+		"ypos"					"120"
+		"wide"					"12"
+		"tall"					"24"
+		"visible"				"1"
+		"enabled"				"1"
+		"image"					"ingamemenu/hmm"
+		"scaleimage"				"1"
+		"zpos"					"2"
+	}
+	"Time_min01"
+	{
+		"ControlName"			"ImagePanel"
+		"fieldName"				"Time_min01"
+		"xpos"					"c330"	[$WIN32WIDE]
+		"xpos"					"r150"	[!$WIN32WIDE]
+		"ypos"					"120"
+		"wide"					"12"
+		"tall"					"24"
+		"visible"				"1"
+		"enabled"				"1"
+		"image"					"ingamemenu/min01"
+		"scaleimage"				"1"
+		"zpos"					"2"
+	}
+	"Time_min10"
+	{
+		"ControlName"			"ImagePanel"
+		"fieldName"				"Time_min10"
+		"xpos"					"c318"	[$WIN32WIDE]
+		"xpos"					"r138"	[!$WIN32WIDE]
+		"ypos"					"120"
+		"wide"					"12"
+		"tall"					"24"
+		"visible"				"1"
+		"enabled"				"1"
+		"image"					"ingamemenu/min10"
+		"scaleimage"				"1"
+		"zpos"					"2"
+	}
+	"hm"
+	{
+		"ControlName"			"ImagePanel"
+		"fieldName"				"hm"
+		"xpos"					"c306"	[$WIN32WIDE]
+		"xpos"					"r126"	[!$WIN32WIDE]
+		"ypos"					"120"
+		"wide"					"12"
+		"tall"					"24"
+		"visible"				"1"
+		"enabled"				"1"
+		"image"					"ingamemenu/hmm"
+		"scaleimage"				"1"
+		"zpos"					"2"
+		//drawcolor_special_event_autoreplace
+	}
+	"Time_hour01"
+	{
+		"ControlName"			"ImagePanel"
+		"fieldName"				"Time_hour01"
+		"xpos"					"c294"	[$WIN32WIDE]
+		"xpos"					"r114"	[!$WIN32WIDE]
+		"ypos"					"120"
+		"wide"					"12"
+		"tall"					"24"
+		"visible"				"1"
+		"enabled"				"1"
+		"image"					"ingamemenu/hour01"
+		"scaleimage"				"1"
+		"zpos"					"2"
+	}
+	"Time_hour10"
+	{
+		"ControlName"			"ImagePanel"
+		"fieldName"				"Time_hour10"
+		"xpos"					"c282"	[$WIN32WIDE]
+		"xpos"					"r102"	[!$WIN32WIDE]
+		"ypos"					"120"
+		"wide"					"12"
+		"tall"					"24"
+		"visible"				"1"
+		"enabled"				"1"
+		"image"					"ingamemenu/hour10"
+		"scaleimage"				"1"
+		"zpos"					"2"
+	}
+	"ImgSpeaker"
+	{
+		"ControlName"			"ImagePanel"
+		"fieldName"				"ImgSpeaker"
+		"xpos"					"c282"	[$WIN32WIDE]
+		"xpos"					"r102"	[!$WIN32WIDE]
+		"ypos"					"158"
+		"wide"					"10"
+		"tall"					"10"
+		"visible"				"1"
+		"enabled"				"1"
+		"image"					"ingamemenu/icon_sound"
+		"scaleimage"				"1"
+		"zpos"					"2"
+		//drawcolor_special_event_autoreplace
+	}
+	// 音量大小
+	"SldGameVolume"
+	{
+		"ControlName"			"SliderControl"
+		"fieldName"				"SldGameVolume"
+		"xpos"					"c286"	[$WIN32WIDE]
+		"xpos"					"r98"	[!$WIN32WIDE]
+		"ypos"					"160"
+		"zpos"					"3"
+		"wide"					"90"//slider_width
+		"tall"					"6"
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"minValue"				"0.0"
+		"maxValue"				"1.0"
+		"stepSize"				"0.1"
+		"conCommand"			"volume"
+		"inverseFill"			"0"
+		"navUp"				"Flashlightfar"
+		"navDown"			"SldMusicVolume"
+		//button and label
+		"BtnDropButton"
+		{
+			"ControlName"			"L4D360HybridButton"
+			"fieldName"				"BtnDropButton"
+			"visible"				"1"
+			"enabled"				"1"
+			"labeltext"				" "
+			"style"					"smallbutton"
+			"ActivationType"		"1"
+			"OnlyActiveUser"		"1"
+		}
+	}
+	// 音乐大小
+	"ImgMusic"
+	{
+		"ControlName"			"ImagePanel"
+		"fieldName"				"ImgMusic"
+		"xpos"					"c282"	[$WIN32WIDE]
+		"xpos"					"r102"	[!$WIN32WIDE]
+		"ypos"					"178"
+		"wide"					"10"
+		"tall"					"10"
+		"visible"				"1"
+		"enabled"				"1"
+		"image"					"ingamemenu/icon_music"
+		"scaleimage"				"1"
+		"zpos"					"2"
+		//drawcolor_special_event_autoreplace
+	}	
+	"SldMusicVolume"
+	{
+		"ControlName"			"SliderControl"
+		"fieldName"				"SldMusicVolume"
+		"xpos"					"c286"	[$WIN32WIDE]
+		"xpos"					"r98"	[!$WIN32WIDE]
+		"ypos"					"180"
+		"zpos"					"3"
+		"wide"					"90"//slider_width
+		"tall"					"6"
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"minValue"				"0.0"
+		"maxValue"				"1.0"
+		"stepSize"				"0.1"
+		"conCommand"			"snd_musicvolume"
+		"inverseFill"			"0"
+		"navUp"				"SldGameVolume"
+		"navDown"			"SldGamma"
+		//button and label
+		"BtnDropButton"
+		{
+			"ControlName"			"L4D360HybridButton"
+			"fieldName"				"BtnDropButton"
+			"visible"				"1"
+			"enabled"				"1"
+			"labeltext"				" "
+			"style"					"smallbutton"
+			"ActivationType"		"1"
+			"OnlyActiveUser"		"1"
+		}
+	}
+	"ImgGamma"
+	{
+		"ControlName"			"ImagePanel"
+		"fieldName"				"ImgGamma"
+		"xpos"					"c282"	[$WIN32WIDE]
+		"xpos"					"r102"	[!$WIN32WIDE]
+		"ypos"					"198"
+		"wide"					"10"
+		"tall"					"10"
+		"visible"				"1"
+		"enabled"				"1"
+		"image"					"ingamemenu/icon_brightness"
+		"scaleimage"				"1"
+		"zpos"					"2"
+		//drawcolor_special_event_autoreplace
+	}
+	// 亮度
+	"SldGamma"
+	{
+		"ControlName"			"SliderControl"
+		"fieldName"				"SldGamma"
+		"xpos"					"c286"	[$WIN32WIDE]
+		"xpos"					"r98"	[!$WIN32WIDE]
+		"ypos"					"200"
+		"zpos"					"3"
+		"wide"					"90"//slider_width
+		"tall"					"6"
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"minValue"				"1.6"
+		"maxValue"				"2.6"
+		"stepSize"				"0.1"
+		"conCommand"			"mat_monitorgamma"
+		"inverseFill"			"0"
+		"navUp"				"SldMusicVolume"
+		"navDown"			"SldGamma1"
+		//button and label
+		"BtnDropButton"
+		{
+			"ControlName"			"L4D360HybridButton"
+			"fieldName"				"BtnDropButton"
+			"visible"				"1"
+			"enabled"				"1"
+			"labeltext"				" "
+			"style"					"smallbutton"
+			"ActivationType"		"1"
+			"OnlyActiveUser"		"1"
+		}
+	}
+	"ImgBrightness"
+	{
+		"ControlName"			"ImagePanel"
+		"fieldName"				"ImgBrightness"
+		"xpos"					"c282"	[$WIN32WIDE]
+		"xpos"					"r102"	[!$WIN32WIDE]
+		"ypos"					"218"
+		"wide"					"10"
+		"tall"					"10"
+		"visible"				"1"
+		"enabled"				"1"
+		"image"					"ingamemenu/icon_brightness"
+		"scaleimage"				"1"
+		"zpos"					"2"
+		"drawcolor"		"96 96 96 255"//disable_for_special_event
+		//drawcolor_special_event_autoreplace
+	}	
+	"Plus"
+	{
+		"ControlName"			"ImagePanel"
+		"fieldName"				"Plus"
+		"xpos"					"c292"	[$WIN32WIDE]
+		"xpos"					"r92"	[!$WIN32WIDE]
+		"ypos"					"220"
+		"wide"					"6"
+		"tall"					"6"
+		"visible"				"1"
+		"enabled"				"1"
+		"image"					"ingamemenu/plus"
+		"scaleimage"				"1"
+		"zpos"					"2"
+		"drawcolor"		"96 96 96 255"//disable_for_special_event
+		//drawcolor_special_event_autoreplace
+	}
+	"DrpTvGammaHint"
+	{
+		"ControlName"		"DropDownMenu"
+		"fieldName"			"DrpTvGammaHint"
+		"xpos"					"c274"	[$WIN32WIDE]
+		"xpos"					"r110"	[!$WIN32WIDE]
+		"ypos"					"217"
+		"wide"					"6"
+		"tall"					"12"
+		"zpos"				"3"
+		"visible"			"1"
+		"enabled"			"1"
+		"usetitlesafe"		"0"
+		"tabPosition"		"0"
+		//"bgcolor_override"		"255 0 255 128"//q_buttons_bgcolor
+		//button and label
+		"BtnDropButton"
+		{
+			"ControlName"				"L4D360HybridButton"
+			"fieldName"					"BtnDropButton"
+			"xpos"						"0"
+			"ypos"						"0"
+			"zpos"						"3"
+			"wide"						"6"
+			"wideatopen"				"0"//wideatopen
+			"tall"						"12"
+			"autoResize"				"1"
+			"pinCorner"					"0"
+			"visible"					"1"
+			"enabled"					"1"
+			"tabPosition"				"1"
+			"AllCaps"					"1"
+			"textalignment"				"center"
+			"labelText"					"?"
+			"tooltiptext"				""
+		"style"					"SmallButton"
+			"command"					"FlmTvGammaHint"
+			"ActivationType"			"0"
+			"OnlyActiveUser"			"1"
+		}
+	}
+	// 显示器亮度				
+	"SldGamma1"
+	{
+		"ControlName"			"SliderControl"
+		"fieldName"				"SldGamma1"
+		"xpos"					"c286"	[$WIN32WIDE]
+		"xpos"					"r98"	[!$WIN32WIDE]
+		"ypos"					"220"
+		"zpos"					"3"
+		"wide"					"90"//slider_width
+		"tall"					"6"
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"minValue"				"0"
+		"maxValue"				"1"
+		"stepSize"				"1"
+		"conCommand"			"mat_monitorgamma_tv_enabled"
+		"inverseFill"			"0"
+		"navUp"				"SldGamma"
+		"navDown"			"SldGameInstructor"
+		//button and label
+		"BtnDropButton"
+		{
+			"ControlName"			"L4D360HybridButton"
+			"fieldName"				"BtnDropButton"
+			"visible"				"1"
+			"enabled"				"1"
+			"labeltext"				" "
+			"style"					"smallbutton"
+			"ActivationType"		"1"
+			"OnlyActiveUser"		"1"
+		}
+	}
+	"ImgCaptions"
+	{
+		"ControlName"			"ImagePanel"
+		"fieldName"				"ImgCaptions"
+		"xpos"					"c282"	[$WIN32WIDE]
+		"xpos"					"r102"	[!$WIN32WIDE]
+		"ypos"					"258"
+		"wide"					"10"
+		"tall"					"10"
+		"visible"				"1"
+		"enabled"				"1"
+		"image"					"ingamemenu/icon_ccaptions"
+		"scaleimage"				"1"
+		"zpos"					"2"
+		//drawcolor_special_event_autoreplace
+	}
+	"DrpCaptionsHint"
+	{
+		"ControlName"		"DropDownMenu"
+		"fieldName"			"DrpCaptionsHint"
+		"xpos"					"c274"	[$WIN32WIDE]
+		"xpos"					"r110"	[!$WIN32WIDE]
+		"ypos"					"257"
+		"wide"					"6"
+		"tall"					"12"
+		"zpos"				"3"
+		"visible"			"1"
+		"enabled"			"1"
+		"usetitlesafe"		"0"
+		"tabPosition"		"0"
+		//"bgcolor_override"		"255 0 255 128"//q_buttons_bgcolor
+		//button and label
+		"BtnDropButton"
+		{
+			"ControlName"				"L4D360HybridButton"
+			"fieldName"					"BtnDropButton"
+			"xpos"						"0"
+			"ypos"						"0"
+			"zpos"						"3"
+			"wide"						"6"
+			"wideatopen"				"0"//wideatopen
+			"tall"						"12"
+			"autoResize"				"1"
+			"pinCorner"					"0"
+			"visible"					"1"
+			"enabled"					"1"
+			"tabPosition"				"1"
+			"AllCaps"					"1"
+			"textalignment"				"center"
+			"labelText"					"?"
+			"tooltiptext"				""
+		"style"					"SmallButton"
+			"command"					"FlmCaptionsHint"
+			"ActivationType"			"0"
+			"OnlyActiveUser"			"1"
+		}
+	}
+	// 字幕 6
+	"SldCaptions"
+	{
+		"ControlName"			"SliderControl"
+		"fieldName"				"SldCaptions"
+		"xpos"					"c286"	[$WIN32WIDE]
+		"xpos"					"r98"	[!$WIN32WIDE]
+		"ypos"					"260"
+		"zpos"					"3"
+		"wide"					"90"//slider_width
+		"tall"					"6"
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"minValue"				"0"
+		"maxValue"				"1"
+		"stepSize"				"1"
+		"conCommand"			"closecaption"
+		"inverseFill"			"0"
+		"navUp"				"SldGameInstructor"
+		"navDown"			"SldFOV"
+		//button and label
+		"BtnDropButton"
+		{
+			"ControlName"			"L4D360HybridButton"
+			"fieldName"				"BtnDropButton"
+			"visible"				"1"
+			"enabled"				"1"
+			"labeltext"				" "
+			"style"					"smallbutton"
+			"ActivationType"		"1"
+			"OnlyActiveUser"		"1"
+		}
+	}
+	"ImgGameInstructor"
+	{
+		"ControlName"			"ImagePanel"
+		"fieldName"				"ImgGameInstructor"
+		"xpos"					"c282"	[$WIN32WIDE]
+		"xpos"					"r102"	[!$WIN32WIDE]
+		"ypos"					"237"
+		"wide"					"10"
+		"tall"					"10"
+		"visible"				"1"
+		"enabled"				"1"
+		"image"					"ingamemenu/icon_info"
+		"scaleimage"				"1"
+		"zpos"					"2"
+		//drawcolor_special_event_autoreplace
+	}
+	"DrpGameInstructorHint"
+	{
+		"ControlName"		"DropDownMenu"
+		"fieldName"			"DrpGameInstructorHint"
+		"xpos"					"c275"	[$WIN32WIDE]
+		"xpos"					"r109"	[!$WIN32WIDE]
+		"ypos"					"237"
+		"wide"					"6"
+		"tall"					"12"
+		"zpos"				"3"
+		"visible"			"1"
+		"enabled"			"1"
+		"usetitlesafe"		"0"
+		"tabPosition"		"0"
+		//"bgcolor_override"		"255 0 255 128"//q_buttons_bgcolor
+		//button and label
+		"BtnDropButton"
+		{
+			"ControlName"				"L4D360HybridButton"
+			"fieldName"					"BtnDropButton"
+			"xpos"						"0"
+			"ypos"						"0"
+			"zpos"						"3"
+			"wide"						"6"
+			"wideatopen"				"0"//wideatopen
+			"tall"						"12"
+			"autoResize"				"1"
+			"pinCorner"					"0"
+			"visible"					"1"
+			"enabled"					"1"
+			"tabPosition"				"1"
+			"AllCaps"					"1"
+			"textalignment"				"center"
+			"labelText"					"!"
+			"tooltiptext"				""
+		"style"					"SmallButton"
+			"command"					"FlmGameInstructorHint"
+			"ActivationType"			"0"
+			"OnlyActiveUser"			"1"
+		}
+	}
+	// 5
+	"SldGameInstructor"
+	{
+		"ControlName"			"SliderControl"
+		"fieldName"				"SldGameInstructor"
+		"xpos"					"c286"	[$WIN32WIDE]
+		"xpos"					"r98"	[!$WIN32WIDE]
+		"ypos"					"240"
+		"zpos"					"3"
+		"wide"					"90"//slider_width
+		"tall"					"6"
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"minValue"				"0"
+		"maxValue"				"1"
+		"stepSize"				"1"
+		"conCommand"			"gameinstructor_enable"
+		"inverseFill"			"0"
+		"navUp"				"SldGamma1"
+		"navDown"			"SldCaptions" // 6
+		//button and label
+		"BtnDropButton"
+		{
+			"ControlName"			"L4D360HybridButton"
+			"fieldName"				"BtnDropButton"
+			"visible"				"1"
+			"enabled"				"1"
+			"labeltext"				" "
+			"style"					"smallbutton"
+			"ActivationType"		"1"
+			"OnlyActiveUser"		"1"
+		}
+	}
+	"ImgFOV"
+	{
+		"ControlName"			"ImagePanel"
+		"fieldName"				"ImgFOV"
+		"xpos"					"c282"	[$WIN32WIDE]
+		"xpos"					"r102"	[!$WIN32WIDE]
+		"ypos"					"278"
+		"wide"					"10"
+		"tall"					"10"
+		"visible"				"1"
+		"enabled"				"1"
+		"image"					"ingamemenu/icon_fov"
+		"scaleimage"				"1"
+		"zpos"					"2"
+		//drawcolor_special_event_autoreplace
+	}
+	"SldFOV"
+	{
+		"ControlName"			"SliderControl"
+		"fieldName"				"SldFOV"
+		"xpos"					"c286"	[$WIN32WIDE]
+		"xpos"					"r98"	[!$WIN32WIDE]
+		"ypos"					"278"
+		"zpos"					"3"
+		"wide"					"90"//slider_width
+		"tall"					"6"
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"minValue"				"1"
+		"maxValue"				"180"
+		"stepSize"				"1"
+		"conCommand"			"cl_viewmodelfovsurvivor"
+		"inverseFill"			"0"
+		"navUp"				"SldCaptions"
+		"navDown"			"Flashlightconstant"
+		//button and label
+		"BtnDropButton"
+		{
+			"ControlName"			"L4D360HybridButton"
+			"fieldName"				"BtnDropButton"
+			"visible"				"1"
+			"enabled"				"1"
+			"labeltext"				"  臂长"
+			"style"					"smallbutton"
+			"ActivationType"		"1"
+			"OnlyActiveUser"		"1"
+		}
+	}
+//	"ImgFlashlightconstant"
+//	{
+//		"ControlName"			"ImagePanel"
+//		"fieldName"				"ImgFlashlightconstant"
+//		"xpos"					"c282"	[$WIN32WIDE]
+//		"xpos"					"r102"	[!$WIN32WIDE]
+//		"ypos"					"338"
+//		"wide"					"10"
+//		"tall"					"10"
+//		"visible"				"1"
+//		"enabled"				"1"
+//		"image"					""
+//		"scaleimage"				"1"
+//		"zpos"					"2"
+//		//drawcolor_special_event_autoreplace
+//	}
+	"Flashlightconstant"
+	{
+		"ControlName"			"SliderControl"
+		"fieldName"				"Flashlightconstant"
+		"xpos"					"c286"	[$WIN32WIDE]
+		"xpos"					"r98"	[!$WIN32WIDE]
+		"ypos"					"298"
+		"zpos"					"3"
+		"wide"					"90"// 滑块宽度
+		"tall"					"2"// 滑块高度
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"minValue"				"0"// 最小值
+		"maxValue"				"1"// 最大值
+		"stepSize"				"1"
+		"conCommand"			"r_flashlightconstant"
+		"inverseFill"			"0"
+		"navUp"				"SldFOV"
+		"navDown"			"Shadow"
+		//button and label
+		"BtnDropButton"
+		{
+			"ControlName"			"L4D360HybridButton"
+			"fieldName"				"BtnDropButton"
+			"visible"				"1"
+			"enabled"				"1"
+			"labeltext"				"光亮度"
+			"style"					"smallbutton"
+			"ActivationType"		"1"
+			"OnlyActiveUser"		"1"
+		}
+	}
+	"Flashlightconstant2"
+	{
+		"hide"					"1"
+		"ControlName"			"SliderControl"
+		"fieldName"				"Flashlightconstant"
+		"xpos"					"c286"	[$WIN32WIDE]
+		"xpos"					"r98"	[!$WIN32WIDE]
+		"ypos"					"298"
+		"zpos"					"3"
+		"wide"					"90"// 滑块宽度
+		"tall"					"2"// 滑块高度
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"minValue"				"0.25"// 最小值
+		"maxValue"				"0.25"// 最大值
+		"stepSize"				"1"
+		"conCommand"			"r_flashlightconstant"
+		"inverseFill"			"0"
+		"navUp"				"SldFOV"
+		"navDown"			"Shadow"
+		//button and label
+		"BtnDropButton"
+		{
+			"hide"					"1"
+			"ControlName"			"L4D360HybridButton"
+			"fieldName"				"BtnDropButton"
+			"visible"				"1"
+			"enabled"				"1"
+			"labeltext"				"光亮度"
+			"style"					"smallbutton"
+			"ActivationType"		"1"
+			"OnlyActiveUser"		"1"
+		}
+	}
+//	"ImgShadow"
+//	{
+//		"ControlName"			"ImagePanel"
+//		"fieldName"				"ImgShadow"
+//		"xpos"					"c282"	[$WIN32WIDE]
+//		"xpos"					"r102"	[!$WIN32WIDE]
+//		"ypos"					"338"
+//		"wide"					"10"
+//		"tall"					"10"
+//		"visible"				"1"
+//		"enabled"				"1"
+//		"image"					""
+//		"scaleimage"				"1"
+//		"zpos"					"2"
+//		//drawcolor_special_event_autoreplace
+//	}
+	"Shadow"
+	{
+		"ControlName"			"SliderControl"
+		"fieldName"				"Shadow"
+		"xpos"					"c286"	[$WIN32WIDE]
+		"xpos"					"r98"	[!$WIN32WIDE]
+		"ypos"					"315"
+		"zpos"					"3"
+		"wide"					"90"// 滑块宽度
+		"tall"					"2"// 滑块高度
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"minValue"				"0"// 最小值
+		"maxValue"				"3000"// 最大值
+		"stepSize"				"1"
+		"conCommand"			"cl_max_shadow_renderable_dist"
+		"inverseFill"			"0"
+		"navUp"				"Flashlightconstant"
+		"navDown"			"Flashlightfov"
+		//button and label
+		"BtnDropButton"
+		{
+			"ControlName"			"L4D360HybridButton"
+			"fieldName"				"BtnDropButton"
+			"visible"				"1"
+			"enabled"				"1"
+			"labeltext"				"光影子"
+			"style"					"smallbutton"
+			"ActivationType"		"1"
+			"OnlyActiveUser"		"1"
+		}
+	}
+	"Shadow2"
+	{
+		"hide"					"1"
+		"ControlName"			"SliderControl"
+		"fieldName"				"Shadow"
+		"xpos"					"c286"	[$WIN32WIDE]
+		"xpos"					"r98"	[!$WIN32WIDE]
+		"ypos"					"315"
+		"zpos"					"3"
+		"wide"					"90"// 滑块宽度
+		"tall"					"2"// 滑块高度
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"minValue"				"0"// 最小值
+		"maxValue"				"0"// 最大值
+		"stepSize"				"1"
+		"conCommand"			"cl_max_shadow_renderable_dist"
+		"inverseFill"			"0"
+		"navUp"				"Flashlightconstant"
+		"navDown"			"Flashlightfov"
+		//button and label
+		"BtnDropButton"
+		{
+			"hide"					"1"
+			"ControlName"			"L4D360HybridButton"
+			"fieldName"				"BtnDropButton"
+			"visible"				"1"
+			"enabled"				"1"
+			"labeltext"				"光影子"
+			"style"					"smallbutton"
+			"ActivationType"		"1"
+			"OnlyActiveUser"		"1"
+		}
+	}
+//	"ImgFlashlightfov"
+//	{
+//		"ControlName"			"ImagePanel"
+//		"fieldName"				"ImgFlashlightfov"
+//		"xpos"					"c282"	[$WIN32WIDE]
+//		"xpos"					"r102"	[!$WIN32WIDE]
+//		"ypos"					"338"
+//		"wide"					"10"
+//		"tall"					"10"
+//		"visible"				"1"
+//		"enabled"				"1"
+//		"image"					""
+//		"scaleimage"				"1"
+//		"zpos"					"2"
+//		//drawcolor_special_event_autoreplace
+//	}
+	"Flashlightfov"
+	{
+		"ControlName"			"SliderControl"
+		"fieldName"				"Flashlightfov"
+		"xpos"					"c286"	[$WIN32WIDE]
+		"xpos"					"r98"	[!$WIN32WIDE]
+		"ypos"					"330"
+		"zpos"					"3"
+		"wide"					"90"// 滑块宽度
+		"tall"					"2"// 滑块高度
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"minValue"				"1"// 最小值
+		"maxValue"				"179"// 最大值
+		"stepSize"				"1"
+		"conCommand"			"r_flashlightfov"
+		"inverseFill"			"0"
+		"navUp"				"Shadow"
+		"navDown"			"Flashlightfar"
+		//button and label
+		"BtnDropButton"
+		{
+			"ControlName"			"L4D360HybridButton"
+			"fieldName"				"BtnDropButton"
+			"visible"				"1"
+			"enabled"				"1"
+			"labeltext"				"光射角"
+			"style"					"smallbutton"
+			"ActivationType"		"1"
+			"OnlyActiveUser"		"1"
+		}
+	}
+	"Flashlightfov2"
+	{
+		"hide"					"1"
+		"ControlName"			"SliderControl"
+		"fieldName"				"Flashlightfov"
+		"xpos"					"c286"	[$WIN32WIDE]
+		"xpos"					"r98"	[!$WIN32WIDE]
+		"ypos"					"330"
+		"zpos"					"3"
+		"wide"					"90"// 滑块宽度
+		"tall"					"2"// 滑块高度
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"minValue"				"100"// 最小值
+		"maxValue"				"100"// 最大值
+		"stepSize"				"1"
+		"conCommand"			"r_flashlightfov"
+		"inverseFill"			"0"
+		"navUp"				"Shadow"
+		"navDown"			"Flashlightfar"
+		//button and label
+		"BtnDropButton"
+		{
+			"hide"					"1"
+			"ControlName"			"L4D360HybridButton"
+			"fieldName"				"BtnDropButton"
+			"visible"				"1"
+			"enabled"				"1"
+			"labeltext"				"光射角"
+			"style"					"smallbutton"
+			"ActivationType"		"1"
+			"OnlyActiveUser"		"1"
+		}
+	}
+//	"ImgFlashlightfar"
+//	{
+//		"ControlName"			"ImagePanel"
+//		"fieldName"				"ImgFlashlightfar"
+//		"xpos"					"c282"	[$WIN32WIDE]
+//		"xpos"					"r102"	[!$WIN32WIDE]
+//		"ypos"					"338"
+//		"wide"					"10"
+//		"tall"					"10"
+//		"visible"				"1"
+//		"enabled"				"1"
+//		"image"					""
+//		"scaleimage"				"1"
+//		"zpos"					"2"
+//		//drawcolor_special_event_autoreplace
+//	}
+	"Flashlightfar"
+	{
+		"ControlName"			"SliderControl"
+		"fieldName"				"Flashlightfar"
+		"xpos"					"c286"	[$WIN32WIDE]
+		"xpos"					"r98"	[!$WIN32WIDE]
+		"ypos"					"348"
+		"zpos"					"3"
+		"wide"					"90"// 滑块宽度
+		"tall"					"2"// 滑块高度
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"minValue"				"750"// 最小值
+		"maxValue"				"3000"// 最大值
+		"stepSize"				"1"
+		"conCommand"			"r_flashlightfar"
+		"inverseFill"			"0"
+		"navUp"				"Flashlightfov"
+		"navDown"			"SldGameVolume"
+		//button and label
+		"BtnDropButton"
+		{
+			"ControlName"			"L4D360HybridButton"
+			"fieldName"				"BtnDropButton"
+			"visible"				"1"
+			"enabled"				"1"
+			"labeltext"				"光射程"
+			"style"					"smallbutton"
+			"ActivationType"		"1"
+			"OnlyActiveUser"		"1"
+		}
+	}
+	"Flashlightfar2"
+	{
+		"hide"					"1"
+		"ControlName"			"SliderControl"
+		"fieldName"				"Flashlightfar"
+		"xpos"					"c286"	[$WIN32WIDE]
+		"xpos"					"r98"	[!$WIN32WIDE]
+		"ypos"					"348"
+		"zpos"					"3"
+		"wide"					"90"// 滑块宽度
+		"tall"					"2"// 滑块高度
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"minValue"				"950"// 最小值
+		"maxValue"				"950"// 最大值
+		"stepSize"				"1"
+		"conCommand"			"r_flashlightfar"
+		"inverseFill"			"0"
+		"navUp"				"Flashlightfov"
+		"navDown"			"SldGameVolume"
+		//button and label
+		"BtnDropButton"
+		{
+			"hide"					"1"
+			"ControlName"			"L4D360HybridButton"
+			"fieldName"				"BtnDropButton"
+			"visible"				"1"
+			"enabled"				"1"
+			"labeltext"				"光射程"
+			"style"					"smallbutton"
+			"ActivationType"		"1"
+			"OnlyActiveUser"		"1"
+		}
+	}
+	"BtnReturnToGame"
+	{
+		"ControlName"			"L4D360HybridButton"
+		"fieldName"				"BtnReturnToGame"
+		"xpos"					"c-326"	[$WIN32WIDE]
+		"xpos"					"100"	[!$WIN32WIDE]
+		"ypos"					"150"	//was 135
+		"wide"					"220"	[$ENGLISH || $RUSSIAN || $JAPANESE || $KOREAN || $KOREANA || $SCHINESE || $TCHINESE]
+		"wide"					"350"	[!$RUSSIAN && !$ENGLISH && !$JAPANESE && !$KOREAN && !$KOREANA && !$SCHINESE && !$TCHINESE]
+		"tall"					"20"
+		"autoResize"			"1"
+		"pinCorner"				"0"
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"1"
+		"navRight"				"SldGameVolume"
+		"navUp"					"DrpCrosshair"
+		"navDown"				"BtnGoIdle"
+		"wrap"					"1"
+		"labelText"				"#L4D360UI_InGameMainMenu_ReturnToGame"
+		"tooltiptext"			"#L4D360UI_InGameMainMenu_ReturnToGame_Tip"
+		"style"					"MainMenuButton"
+		"command"				"ReturnToGame"	// was ReturnToGame
+		"ActivationType"		"1"
+		"zpos"				"3"
+	}
+	"BtnGoIdle"
+	{
+		"ControlName"			"L4D360HybridButton"
+		"fieldName"				"BtnGoIdle"
+		"xpos"					"c-326"	[$WIN32WIDE]
+		"xpos"					"100"	[!$WIN32WIDE]
+		"ypos"					"170"	//was 160
+		"wide"					"220"	[$ENGLISH || $RUSSIAN || $JAPANESE || $KOREAN || $KOREANA || $SCHINESE || $TCHINESE]
+		"wide"					"350"	[!$RUSSIAN && !$ENGLISH && !$JAPANESE && !$KOREAN && !$KOREANA && !$SCHINESE && !$TCHINESE]
+		"tall"					"20"
+		"autoResize"			"1"
+		"pinCorner"				"0"
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"1"
+		"navRight"				"SldGameVolume"
+		"navUp"					"BtnReturnToGame"
+		"navDown"				"BtnCallAVote"
+		"labelText"				"#L4D360UI_InGameMainMenu_GoIdle"
+		"tooltiptext"			"#L4D360UI_InGameMainMenu_GoIdle_Tip"
+		"disabled_tooltiptext"	"#L4D360UI_InGameMainMenu_GoIdle_Disabled"
+		"style"					"MainMenuButton"
+		"command"				"GoIdle"
+		"ActivationType"		"1"
+		"zpos"				"3"
+	}
+	"BtnCallAVote"
+	{
+		"ControlName"			"L4D360HybridButton"
+		"fieldName"				"BtnCallAVote"
+		"xpos"					"c-326"	[$WIN32WIDE]
+		"xpos"					"100"	[!$WIN32WIDE]
+		"ypos"					"190"	//was 180
+		"wide"					"220"	[$ENGLISH || $RUSSIAN || $JAPANESE || $KOREAN || $KOREANA || $SCHINESE || $TCHINESE]
+		"wide"					"350"	[!$RUSSIAN && !$ENGLISH && !$JAPANESE && !$KOREAN && !$KOREANA && !$SCHINESE && !$TCHINESE]
+		"tall"					"20"
+		"autoResize"			"1"
+		"pinCorner"				"0"
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"navRight"				"SldGameVolume"
+		"navUp"					"BtnGoIdle"
+		"navDown"				"BtnInviteFriends"
+		"labelText"				"#L4D360UI_InGameMainMenu_CallAVote"
+		"tooltiptext"			"#L4D360UI_InGameMainMenu_CallAVote_Tip"
+		"disabled_tooltiptext" "#L4D360UI_InGameMainMenu_CallAVote_Tip"
+		"style"					"MainMenuButton"
+		"command" 				"FlmVoteFlyout"
+		"ActivationType"		"1"
+		"zpos"				"3"
+	}
+	"BtnInviteFriends"
+	{
+		"ControlName"			"L4D360HybridButton"
+		"fieldName"				"BtnInviteFriends"
+		"xpos"					"c-326"	[$WIN32WIDE]
+		"xpos"					"100"	[!$WIN32WIDE]
+		"ypos"					"210"	// was 210
+		"wide"					"220"	[$ENGLISH || $RUSSIAN || $JAPANESE || $KOREAN || $KOREANA || $SCHINESE || $TCHINESE]
+		"wide"					"350"	[!$RUSSIAN && !$ENGLISH && !$JAPANESE && !$KOREAN && !$KOREANA && !$SCHINESE && !$TCHINESE]
+		"tall"					"20"
+		"autoResize"			"1"
+		"pinCorner"				"0"
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"navRight"				"SldGameVolume"
+		"navUp"					"BtnCallAVote"
+		"navDown"				"BtnLeaderboard"
+		"labelText"				"#L4D360UI_Lobby_InviteFriends"
+		"tooltiptext"			"#L4D360UI_Lobby_InviteFriends_Tip"	
+		"style"					"MainMenuButton"
+		"ActivationType"		"1"
+		"zpos"				"3"
+		"command"				"InviteUI_Steam"
+	}
+	"BtnLeaderboard"
+	{
+		"ControlName"			"L4D360HybridButton"
+		"fieldName"				"BtnLeaderboard"
+		"xpos"					"c-326"	[$WIN32WIDE]
+		"xpos"					"100"	[!$WIN32WIDE]
+		"ypos"					"230"	//was 235
+		"wide"					"220"	[$ENGLISH || $RUSSIAN || $JAPANESE || $KOREAN || $KOREANA || $SCHINESE || $TCHINESE]
+		"wide"					"350"	[!$RUSSIAN && !$ENGLISH && !$JAPANESE && !$KOREAN && !$KOREANA && !$SCHINESE && !$TCHINESE]
+		"tall"					"20"	
+		"autoResize"			"1"		
+		"pinCorner"				"0"
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"navRight"				"SldGameVolume"
+		"navUp"					"BtnInviteFriends"
+		"navDown"				"BtnStatsAndAchievements"
+		"labelText"				"#L4D360UI_Leaderboard_Title"
+		"tooltiptext"			"#L4D360UI_MainMenu_SurvivalLeaderboards_Tip"
+		"style"					"MainMenuButton"
+		"command"				"Leaderboards_"
+		"ActivationType"		"1"
+		"zpos"				"3"
+	}
+	"BtnStatsAndAchievements"
+	{
+		"ControlName"			"L4D360HybridButton"
+		"fieldName"				"BtnStatsAndAchievements"
+		"xpos"					"c-326"	[$WIN32WIDE]
+		"xpos"					"100"	[!$WIN32WIDE]
+		"ypos"					"250"	//was 260
+		"wide"					"220"	[$ENGLISH || $RUSSIAN || $JAPANESE || $KOREAN || $KOREANA || $SCHINESE || $TCHINESE]
+		"wide"					"350"	[!$RUSSIAN && !$ENGLISH && !$JAPANESE && !$KOREAN && !$KOREANA && !$SCHINESE && !$TCHINESE]
+		"tall"					"20"
+		"autoResize"			"1"
+		"pinCorner"				"0"
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"navRight"				"SldGameVolume"
+		"navUp"					"BtnLeaderboard"
+		"navDown"				"BtnAddons"
+		"labelText"				"#L4D360UI_MainMenu_StatsAndAchievements"
+		"tooltiptext"			"#L4D360UI_MainMenu_PCStatsAndAchievements_Tip"	
+		"style"					"MainMenuButton"
+		"command"				"StatsAndAchievements"
+		"ActivationType"		"1"
+		"zpos"				"3"
+	}
+	// "IconAddons"
+	// {
+		// "ControlName"			"ImagePanel"
+		// "fieldName"				"IconAddons"
+		// "xpos"					"c-304"	[$WIN32WIDE]
+		// "xpos"					"80"	[!$WIN32WIDE]
+		// "ypos"					"252"
+		// "wide"					"15"
+		// "tall"					"15"
+		// "scaleImage"			"1"
+		// "pinCorner"				"0"
+		// "visible"				"1"
+		// "enabled"				"1"
+		// "tabPosition"			"0"
+		// "image"					"addons"
+		// "frame"					"0"
+		// "scaleImage"			"1"
+	// }	
+	"BtnAddons"
+	{
+		"ControlName"			"L4D360HybridButton"
+		"fieldName"				"BtnAddons"
+		"xpos"					"c-326"	[$WIN32WIDE]
+		"xpos"					"100"	[!$WIN32WIDE]
+		"ypos"					"270"
+		"wide"					"220"	[$ENGLISH || $RUSSIAN || $JAPANESE || $KOREAN || $KOREANA || $SCHINESE || $TCHINESE]
+		"wide"					"350"	[!$RUSSIAN && !$ENGLISH && !$JAPANESE && !$KOREAN && !$KOREANA && !$SCHINESE && !$TCHINESE]
+		"tall"					"20"
+		"autoResize"			"1"
+		"pinCorner"				"0"
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"navRight"				"SldGameVolume"
+		"navUp"					"BtnStatsAndAchievements"
+		"navDown"				"BtnAudio1"
+		"tooltiptext"			"#L4D360UI_Extras_Addons_Tip"
+		"labelText"				"第三方附件"  [!$RUSSIAN]
+		"style"					"MainMenuButton"
+		"command"				"Addons"
+		"ActivationType"		"1"
+		"allcaps"			"1" // Urik: to ensure caps'd letters
+		"zpos"				"3"
+	}
+	"BtnAudio1"	
+	{
+		"ControlName"			"L4D360HybridButton"
+		"fieldName"				"BtnAudio1"
+		"xpos"					"c-326"	[$WIN32WIDE]
+		"xpos"					"100"	[!$WIN32WIDE]
+		"ypos"					"290"
+		"wide"					"220"	[$ENGLISH || $RUSSIAN || $JAPANESE || $KOREAN || $KOREANA || $SCHINESE || $TCHINESE]
+		"wide"					"350"	[!$RUSSIAN && !$ENGLISH && !$JAPANESE && !$KOREAN && !$KOREANA && !$SCHINESE && !$TCHINESE]
+		"tall"					"20"
+		"autoResize"			"1"
+		"pinCorner"				"0"
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"navRight"				"SldGameVolume"
+		"navUp"					"BtnAddons"
+		"navDown"				"BtnOptions"
+		"tooltiptext"			"#L4D_Audio_tip"
+		"labelText"				"#GameUI_Audio"
+		"style"					"MainMenuButton"
+		"command"				"Audio"
+		"allcaps"				"1"
+		"zpos"				"3"
+	}	
+	"BtnOptions"
+	{
+		"ControlName"			"L4D360HybridButton"
+		"fieldName"				"BtnOptions"
+		"xpos"					"c-326"	[$WIN32WIDE]
+		"xpos"					"100"	[!$WIN32WIDE]
+		"ypos"					"310"
+		"wide"					"220"	[$ENGLISH || $RUSSIAN || $JAPANESE || $KOREAN || $KOREANA || $SCHINESE || $TCHINESE]
+		"wide"					"350"	[!$RUSSIAN && !$ENGLISH && !$JAPANESE && !$KOREAN && !$KOREANA && !$SCHINESE && !$TCHINESE]
+		"tall"					"20"
+		"autoResize"			"1"
+		"pinCorner"				"0"
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"navRight"				"SldGameVolume"
+		"navUp"					"BtnAudio1"
+		"navDown"				"BtnExitToMainMenu"
+		"labelText"				"#L4D360UI_MainMenu_Options"
+		"tooltiptext"			"#L4D360UI_MainMenu_Options_Tip"
+		"style"					"MainMenuButton"
+		"command"				"FlmOptionsFlyout"
+		"ActivationType"		"1"
+		"zpos"				"3"
+	}
+	"BtnExitToMainMenu"
+	{
+		"ControlName"			"L4D360HybridButton"
+		"fieldName"				"BtnExitToMainMenu"
+		"xpos"					"c-326"	[$WIN32WIDE]
+		"xpos"					"100"	[!$WIN32WIDE]
+		"ypos"					"342"	// was 322
+		"wide"					"220"	[$ENGLISH || $RUSSIAN || $JAPANESE || $KOREAN || $KOREANA || $SCHINESE || $TCHINESE]
+		"wide"					"350"	[!$RUSSIAN && !$ENGLISH && !$JAPANESE && !$KOREAN && !$KOREANA && !$SCHINESE && !$TCHINESE]
+		"tall"					"20"
+		"autoResize"			"1"
+		"pinCorner"				"0"
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"0"
+		"navRight"				"SldGameVolume"
+		"navUp"					"BtnOptions"
+		"navDown"				"DrpCrosshair"
+		"labelText"				"#L4D360UI_InGameMainMenu_ExitToMainMenu"
+		"tooltiptext"			"#L4D360UI_InGameMainMenu_ExitToMainMenu_Tip"
+		"style"					"MainMenuButton"
+		"command"				"ExitToMainMenu"
+		"ActivationType"		"1"
+		"zpos"				"3"
+	}
+	"FlmOptionsFlyout"
+	{
+		"ControlName"			"FlyoutMenu"
+		"fieldName"				"FlmOptionsFlyout"
+		"visible"				"0"
+		"wide"					"0"
+		"tall"					"0"
+		"zpos"					"3"
+		"InitialFocus"			"BtnVideo" 
+		"resourceFile"			"resource/UI/L4D360UI/OptionsFlyout.res"		
+	}
+	"FlmOptionsGuestFlyout"
+	{
+		"ControlName"			"FlyoutMenu"
+		"fieldName"				"FlmOptionsGuestFlyout"
+		"visible"				"0"
+		"wide"					"0"
+		"tall"					"0"
+		"zpos"					"3"
+		"InitialFocus"			"BtnAudioVideo"
+		"resourceFile"			"resource/UI/L4D360UI/OptionsGuestFlyout.res"
+	}
+	"FlmVoteFlyout"
+	{
+		"ControlName"			"FlyoutMenu"
+		"fieldName"				"FlmVoteFlyout"
+		"visible"				"0"
+		"wide"					"0"
+		"tall"					"0"
+		"zpos"					"3"
+		"InitialFocus"			"BtnReturnToLobby"
+		"resourceFile"			"resource/UI/L4D360UI/InGameVoteFlyout.res"
+	}
+	"FlmVoteFlyoutVersus"
+	{
+		"ControlName"		"FlyoutMenu"
+		"fieldName"			"FlmVoteFlyoutVersus"
+		"visible"			"0"
+		"wide"				"0"
+		"tall"				"0"
+		"zpos"				"3"
+		"InitialFocus"		"BtnReturnToLobby"
+		"resourceFile"		"resource/UI/L4D360UI/InGameVoteFlyoutVersus.res"
+	}
+	"FlmVoteFlyoutSurvival"
+	{
+		"ControlName"		"FlyoutMenu"
+		"fieldName"			"FlmVoteFlyoutSurvival"
+		"visible"			"0"
+		"wide"				"0"
+		"tall"				"0"
+		"zpos"				"3"
+		"InitialFocus"		"BtnReturnToLobby"
+		"resourceFile"		"resource/UI/L4D360UI/InGameVoteFlyoutSurvival.res"
+	}
+	"FlmCrosshair"
+	{
+		"ControlName"			"FlyoutMenu"
+		"fieldName"				"FlmCrosshair"
+		"visible"				"0"
+		"wide"					"0"
+		"tall"					"0"
+		"zpos"					"4"
+		"InitialFocus"			"SldRed"
+		"resourceFile"			"resource/UI/L4D360UI/dropdownCrosshair.res"
+		"OnlyActiveUser"		"0"
+	}
+	"FlmNetGraph"
+	{
+		"ControlName"			"FlyoutMenu"
+		"fieldName"				"FlmNetGraph"
+		"visible"				"0"
+		"wide"					"0"
+		"tall"					"0"
+		"zpos"					"4"
+		"InitialFocus"			"SldMode"
+		"resourceFile"			"resource/UI/L4D360UI/DropDownNetGraph.res"
+		"OnlyActiveUser"		"1"
+	}
+	"FlmSplitScreenMode"
+	{
+		"ControlName"			"FlyoutMenu"
+		"fieldName"				"FlmSplitScreenMode"
+		"visible"				"0"
+		"wide"					"0"
+		"tall"					"0"
+		"zpos"					"4"
+		"InitialFocus"			"SldMode"
+		"resourceFile"			"resource/UI/L4D360UI/DropDownSplitScreenMode.res"
+		"OnlyActiveUser"		"1"
+	}
+	"FlmCaptionsHint"
+	{
+		"ControlName"			"FlyoutMenu"
+		"fieldName"				"FlmCaptionsHint"
+		"visible"				"0"
+		"wide"					"0"
+		"tall"					"0"
+		"zpos"					"4"
+		"InitialFocus"			"SldMode"
+		"resourceFile"			"resource/UI/L4D360UI/DropDown_captionshint.res"
+		"OnlyActiveUser"		"1"
+	}
+	"FlmGameInstructorHint"
+	{
+		"ControlName"			"FlyoutMenu"
+		"fieldName"				"FlmGameInstructorHint"
+		"visible"				"0"
+		"wide"					"0"
+		"tall"					"0"
+		"zpos"					"4"
+		"InitialFocus"			"SldMode"
+		"resourceFile"			"resource/UI/L4D360UI/DropDown_InstructorSliderHint.res"
+		"OnlyActiveUser"		"1"
+	}
+	"FlmTvGammaHint"
+	{
+		"ControlName"			"FlyoutMenu"
+		"fieldName"				"FlmTvGammaHint"
+		"visible"				"0"
+		"wide"					"0"
+		"tall"					"0"
+		"zpos"					"4"
+		"InitialFocus"			"SldMode"
+		"resourceFile"			"resource/UI/L4D360UI/DropDown_tvgammaHint.res"
+		"OnlyActiveUser"		"1"
+	}
+	"FlmFAQ"
+	{
+		"ControlName"			"FlyoutMenu"
+		"fieldName"				"FlmFAQ"
+		"visible"				"0"
+		"wide"					"0"
+		"tall"					"0"
+		"zpos"					"4"
+		"InitialFocus"			"PnlBackground"
+		"resourceFile"			"resource/UI/L4D360UI/DropDownSlidersFAQ.res"
+		"OnlyActiveUser"		"1"
+	}
+	"WeatherControl"
+	{
+		"ControlName"			"FlyoutMenu"
+		"fieldName"				"WeatherControl"
+		"visible"				"0"
+		"wide"					"0"
+		"tall"					"0"
+		"zpos"					"4"
+		"InitialFocus"			"SldMode"
+		"resourceFile"			"resource/UI/L4D360UI/dropdownWeatherControl.res"
+		"OnlyActiveUser"		"0"
+	}
+}

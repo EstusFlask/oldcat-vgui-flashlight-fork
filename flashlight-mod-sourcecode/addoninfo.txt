@@ -1,0 +1,14 @@
+"AddonInfo"
+{
+	addonSteamAppID 550		
+	addontitle "VGUI功能模组 + 自由手电筒"				
+	addonversion 2.2
+	addontagline "VGUI功能模组 + 自由手电筒"
+	addondescription "蜂巢老猫原创思维手电筒.
+	光射角 -- 射角大小【固定新默认值100】
+	光射程 -- 照射距离【固定新默认值950】
+	光亮度 -- 光照亮度【固定新默认值0.25】
+	光影子 -- 光照物体的影子【固定新默认值0】
+	支持战役除外所有模式自动放大"
+	addonauthor "蜂巢老猫"		// STEAM_1:0:110076001
+}
