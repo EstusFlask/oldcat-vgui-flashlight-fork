@@ -1,6 +1,4 @@
-// 本来是想让玩家自己动起手来设置"GameModes"每一种模式您想要的“手电筒”默认值，老猫我自己的方案
-// 老猫我的方案不一定能满足每一个玩家想要的默认值，我只想说修改"GameModes"这个文档，可以让您
-// 变更不想要的官方设定默认值。
+// 手电筒默认值和玩家配置由 oldcat_flashlight_settings.nut 管理。
 "GameModes"
 {
 	"coop"		// 本地服务器可直接使用新默认值，公共服务器需要拥有权限做“手脚”
@@ -17,14 +15,6 @@
 			"play:credits"		"2"
 		}
 		"hasdifficulty"		"1"
-		convar
-		{
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
-		}
 	}
 	"realism"
 	{
@@ -44,11 +34,6 @@
 			z_head_damage_causes_wounds 1
 			z_use_next_difficulty_damage_factor 1
 			z_witch_always_kills 1
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"survival"
@@ -63,11 +48,6 @@
 		convar
 		{
 			"director_convert_pills" 0
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"versus"
@@ -110,11 +90,6 @@
 			"z_jockey_ride_damage_interval" 0.5
 			"tank_burn_duration" 90
 			"z_witch_damage_per_kill_hit" 15
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 			// these are 360 only convar changes, if you prefix with 360_, they'll
 			// get set on 360 and dedicated for 360
 			"360_z_mega_mob_size" 25
@@ -156,11 +131,6 @@
 			"director_special_initial_spawn_delay_max" 10
 			"z_jockey_ride_damage" 2
 			"z_jockey_ride_damage_interval" 0.5
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 			// these are 360 only convar changes, if you prefix with 360_, they'll
 			// get set on 360 and dedicated for 360
 			"360_z_mega_mob_size" 25
@@ -185,11 +155,6 @@
 			z_pounce_damage 10
 			tongue_choke_damage_amount 15
 			tongue_drag_damage_amount 15
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"mutation2"
@@ -202,14 +167,6 @@
 		"builtin"	"1"
 		"Author"	"Valve"
 		"Image"		"vgui/blog/headshot"
-		convar
-		{
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
-		}
 	}
 	"mutation3"
 	{
@@ -224,11 +181,6 @@
 		convar
 		{
 			pain_pills_decay_rate 0.27
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"mutation4"
@@ -241,14 +193,6 @@
 		"builtin"	"1"
 		"Author"	"Valve"
 		"Image"		"vgui/blog/hard_eight"
-		convar
-		{
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
-		}
 	}
 	"mutation5"
 	{
@@ -265,11 +209,6 @@
 			sb_melee_approach_victim 1
 			sv_infected_police_tonfa_probability 0
 			sv_infected_riot_control_tonfa_probability 0
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"mutation7"
@@ -287,11 +226,6 @@
 			sb_melee_approach_victim 1
 			sv_infected_police_tonfa_probability 0
 			sv_infected_riot_control_tonfa_probability 0
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"mutation8"
@@ -314,11 +248,6 @@
 			z_head_damage_causes_wounds 1
 			z_use_next_difficulty_damage_factor 1
 			z_witch_always_kills 1
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"mutation9"
@@ -331,14 +260,6 @@
 		"builtin"	"1"
 		"Author"	"Valve"
 		"Image"		"vgui/blog/gnome"
-		convar
-		{
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
-		}
 	}
 	"mutation10"
 	{
@@ -355,14 +276,6 @@
 		"builtin"	"1"
 		"Author"	"Valve"
 		"Image"		"vgui/blog/first_survivor_out"
-		convar
-		{
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
-		}
 	}
 	"mutation11"
 	{
@@ -379,11 +292,6 @@
 		{
 			"director_special_initial_spawn_delay_min" 2
 			"director_special_initial_spawn_delay_max" 10
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"mutation12"
@@ -407,11 +315,6 @@
 			z_witch_always_kills 1
 			"director_special_initial_spawn_delay_min" 2
 			"director_special_initial_spawn_delay_max" 10
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"mutation13"
@@ -429,11 +332,6 @@
 		{
 			"director_special_initial_spawn_delay_min" 2
 			"director_special_initial_spawn_delay_max" 10
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"mutation14"
@@ -451,11 +349,6 @@
 			"sv_infinite_primary_ammo" 1
 			sv_infected_police_tonfa_probability 0
 			sv_infected_riot_control_tonfa_probability 0
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"mutation15"
@@ -491,11 +384,6 @@
 			"director_special_initial_spawn_delay_max" 10
 			"z_jockey_ride_damage" 2
 			"z_jockey_ride_damage_interval" 0.5
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"mutation16"
@@ -508,14 +396,6 @@
 		"builtin"	"1"
 		"Author"	"Valve"
 		"Image"		"vgui/blog/hunting_party"
-		convar
-		{
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
-		}
 	}
 	"mutation17"
 	{
@@ -531,11 +411,6 @@
 		{
 			sv_infected_police_tonfa_probability 0
 			sv_infected_riot_control_tonfa_probability 0
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"mutation18"
@@ -552,11 +427,6 @@
 		convar
 		{
 			pain_pills_decay_rate 0.27
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"mutation19"
@@ -576,11 +446,6 @@
 			"z_ghost_travel_distance" 2000
 			"z_tank_health" 2000
 			"z_frustration" 0
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}		
 	}
 	"mutation20"
@@ -593,14 +458,6 @@
 		"builtin"	"1"
 		"Author"	"Valve"
 		"Image"		"vgui/blog/healing_gnome"
-		convar
-		{
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
-		}
 	}
 	"community1" // special delivery
 	{
@@ -616,11 +473,6 @@
 		{
 			hud_deathnotice_threats 1
 			z_female_boomer_spawn_chance 50
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"community2"
@@ -658,11 +510,6 @@
 			"director_no_mobs" 1
 			"z_health" 100	
 			"z_spawn_mobs_behind_chance" 0
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"community3"
@@ -683,11 +530,6 @@
 			z_jockey_ride_damage 10
                 	z_jockey_ride_damage_delay 1.0
                 	z_jockey_ride_damage_interval 1.0
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"community4"
@@ -735,11 +577,6 @@
 			"z_tank_health" 5000
 			"z_tank_throw_force" 1200
 			"z_tank_throw_health" 200
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"community5"
@@ -756,11 +593,6 @@
 		convar
 		{
 			"survivor_max_incapacitated_count" 0
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"community6"
@@ -811,11 +643,6 @@
 			"z_jockey_control_variance" 0.15
 			"z_finale_spawn_safety_range" 150
 			"z_gun_swing_vs_min_penalty" 1
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 			// Mega mob size should be intact for 360. (25)
 			"360_z_mob_spawn_min_size" 18
 			"360_z_mob_spawn_max_size" 18
@@ -857,11 +684,6 @@
 			z_noise_level_vocalize 75
 			z_tank_autoshotgun_dmg_scale 1
 			z_use_tolerance 0.98
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"l4d1survival"
@@ -903,11 +725,6 @@
 			z_noise_level_vocalize 75
 			z_tank_autoshotgun_dmg_scale 1
 			z_use_tolerance 0.98
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"l4d1vs"
@@ -957,11 +774,6 @@
 			z_versus_hunter_limit 4
 			z_smoker_limit 1
 			z_hunter_limit 4
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"rocketDude"
@@ -982,11 +794,6 @@
 			"sv_infected_ceda_vomitjar_probability" 0
 			"sv_vote_creation_timer" 8
 			"sv_vote_plr_map_limit" 128
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"tankrun"
@@ -1019,11 +826,6 @@
 			vomitjar_duration_infected_bot 10
 			z_tank_incapacitated_health 0
 			z_tank_throw_interval 999999
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
 		}
 	}
 	"dash"
@@ -1038,14 +840,6 @@
 The Survivors must work together in a race against the clock, running through a series of checkpoints until they reach the end of the course. Only one checkpoint is active (glowing) at a time, and once the required number of survivors have touched it then the next checkpoint will activate."
 		"Image"		"maps/any"
 		"Author"	"Valve"
-		convar
-		{
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
-		}
 	}	
 	"gunbrain"
 	{
@@ -1058,14 +852,6 @@ The Survivors must work together in a race against the clock, running through a 
 	GunBrain stores data for up to 10 players and boils it down into easy to read graphs. Each weapon keeps it's own stats and you can view them in terms of accuracy or effective vs overkill damage. Gunbrain also tracks damage that you take by source so you can see if there is a threat you aren't prioritizing correctly."
 		"Image"		"maps/any"
 		"Author"	"Valve"
-		convar
-		{
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
-		}
 	}
 	"holdout"
 	{
@@ -1079,14 +865,6 @@ The Survivors must work together in a race against the clock, running through a 
 Barricade yourselves against waves of infected. Use the resources that Special Infected drop to buy supplies and perform other actions. Explore the arena for all sorts of helpful tools and items, and see if you can survive until the rescue chopper arrives!"
 		"Image"		"maps/any"
 		"Author"	"Valve"
-		convar
-		{
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
-		}
 	}
 	"shootzones"
 	{
@@ -1100,13 +878,5 @@ Barricade yourselves against waves of infected. Use the resources that Special I
 You can only fire your weapon when standing in a higlighted zone. Each zone is only active for a few seconds, and then you have to move on to another one."
 		"Image"			"maps/any"
 		"Author"		"Valve"
-		convar
-		{
-			// 新增手电筒默认值
-			r_flashlightfov 100
-			r_flashlightconstant 0.25
-			r_flashlightfar 950
-			cl_max_shadow_renderable_dist 0
-		}
 	}
 }

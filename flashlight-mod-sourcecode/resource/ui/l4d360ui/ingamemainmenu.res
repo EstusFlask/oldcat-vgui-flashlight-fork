@@ -477,7 +477,7 @@
 		"stepSize"				"0.1"
 		"conCommand"			"volume"
 		"inverseFill"			"0"
-		"navUp"				"Flashlightfar"
+		"navUp"				"BtnFlashlightSave"
 		"navDown"			"SldMusicVolume"
 		//button and label
 		"BtnDropButton"
@@ -899,15 +899,33 @@
 		"zpos"					"2"
 		//drawcolor_special_event_autoreplace
 	}
+	"SldFOVLabel"
+	{
+		"ControlName"			"Label"
+		"fieldName"				"SldFOVLabel"
+		"xpos"					"c295"	[$WIN32WIDE]
+		"xpos"					"r89"	[!$WIN32WIDE]
+		"ypos"					"273"
+		"wide"					"52"
+		"tall"					"16"
+		"zpos"					"4"
+		"visible"				"1"
+		"enabled"				"1"
+		"mouseinputenabled"		"0"
+		"font"					"DefaultVerySmall"
+		"textAlignment"			"west"
+		"labelText"				"臂长"
+		"fgcolor_override"		"205 205 205 255"
+	}
 	"SldFOV"
 	{
 		"ControlName"			"SliderControl"
 		"fieldName"				"SldFOV"
-		"xpos"					"c286"	[$WIN32WIDE]
-		"xpos"					"r98"	[!$WIN32WIDE]
+		"xpos"					"c320"	[$WIN32WIDE]
+		"xpos"					"r64"	[!$WIN32WIDE]
 		"ypos"					"278"
 		"zpos"					"3"
-		"wide"					"90"//slider_width
+		"wide"					"56"//slider_width
 		"tall"					"6"
 		"visible"				"1"
 		"enabled"				"1"
@@ -926,48 +944,57 @@
 			"fieldName"				"BtnDropButton"
 			"visible"				"1"
 			"enabled"				"1"
-			"labeltext"				"  臂长"
+			"labeltext"				" "
 			"style"					"smallbutton"
 			"ActivationType"		"1"
 			"OnlyActiveUser"		"1"
 		}
 	}
-//	"ImgFlashlightconstant"
-//	{
-//		"ControlName"			"ImagePanel"
-//		"fieldName"				"ImgFlashlightconstant"
-//		"xpos"					"c282"	[$WIN32WIDE]
-//		"xpos"					"r102"	[!$WIN32WIDE]
-//		"ypos"					"338"
-//		"wide"					"10"
-//		"tall"					"10"
-//		"visible"				"1"
-//		"enabled"				"1"
-//		"image"					""
-//		"scaleimage"				"1"
-//		"zpos"					"2"
-//		//drawcolor_special_event_autoreplace
-//	}
+	"FlashlightconstantLabel"
+	{
+		"ControlName"			"Label"
+		"fieldName"				"FlashlightconstantLabel"
+		"xpos"					"c282"	[$WIN32WIDE]
+		"xpos"					"r102"	[!$WIN32WIDE]
+		"ypos"					"291"
+		"wide"					"52"
+		"tall"					"16"
+		"zpos"					"4"
+		"visible"				"1"
+		"enabled"				"1"
+		"mouseinputenabled"		"0"
+		"font"					"DefaultVerySmall"
+		"textAlignment"			"west"
+		"labelText"				"光亮度"
+		"fgcolor_override"		"205 205 205 255"
+	}
 	"Flashlightconstant"
 	{
 		"ControlName"			"SliderControl"
 		"fieldName"				"Flashlightconstant"
-		"xpos"					"c286"	[$WIN32WIDE]
-		"xpos"					"r98"	[!$WIN32WIDE]
-		"ypos"					"298"
+		"xpos"					"c320"	[$WIN32WIDE]
+		"xpos"					"r64"	[!$WIN32WIDE]
+		"ypos"					"296"
 		"zpos"					"3"
-		"wide"					"90"// 滑块宽度
-		"tall"					"2"// 滑块高度
+		"wide"					"56"// 滑块宽度
+		"tall"					"6"
 		"visible"				"1"
 		"enabled"				"1"
 		"tabPosition"			"0"
 		"minValue"				"0"// 最小值
 		"maxValue"				"1"// 最大值
-		"stepSize"				"1"
+		"stepSize"				"0.01"
 		"conCommand"			"r_flashlightconstant"
 		"inverseFill"			"0"
 		"navUp"				"SldFOV"
 		"navDown"			"Shadow"
+		"PrgValue"
+		{
+			"ControlName"			"ContinuousProgressBar"
+			"fieldName"				"PrgValue"
+			"xpos"					"0"
+			"wide"					"56"
+		}
 		//button and label
 		"BtnDropButton"
 		{
@@ -975,73 +1002,40 @@
 			"fieldName"				"BtnDropButton"
 			"visible"				"1"
 			"enabled"				"1"
-			"labeltext"				"光亮度"
+			"labeltext"				" "
 			"style"					"smallbutton"
 			"ActivationType"		"1"
 			"OnlyActiveUser"		"1"
 		}
 	}
-	"Flashlightconstant2"
+	"ShadowLabel"
 	{
-		"hide"					"1"
-		"ControlName"			"SliderControl"
-		"fieldName"				"Flashlightconstant"
-		"xpos"					"c286"	[$WIN32WIDE]
-		"xpos"					"r98"	[!$WIN32WIDE]
-		"ypos"					"298"
-		"zpos"					"3"
-		"wide"					"90"// 滑块宽度
-		"tall"					"2"// 滑块高度
+		"ControlName"			"Label"
+		"fieldName"				"ShadowLabel"
+		"xpos"					"c282"	[$WIN32WIDE]
+		"xpos"					"r102"	[!$WIN32WIDE]
+		"ypos"					"306"
+		"wide"					"52"
+		"tall"					"16"
+		"zpos"					"4"
 		"visible"				"1"
 		"enabled"				"1"
-		"tabPosition"			"0"
-		"minValue"				"0.25"// 最小值
-		"maxValue"				"0.25"// 最大值
-		"stepSize"				"1"
-		"conCommand"			"r_flashlightconstant"
-		"inverseFill"			"0"
-		"navUp"				"SldFOV"
-		"navDown"			"Shadow"
-		//button and label
-		"BtnDropButton"
-		{
-			"hide"					"1"
-			"ControlName"			"L4D360HybridButton"
-			"fieldName"				"BtnDropButton"
-			"visible"				"1"
-			"enabled"				"1"
-			"labeltext"				"光亮度"
-			"style"					"smallbutton"
-			"ActivationType"		"1"
-			"OnlyActiveUser"		"1"
-		}
+		"mouseinputenabled"		"0"
+		"font"					"DefaultVerySmall"
+		"textAlignment"			"west"
+		"labelText"				"光影子"
+		"fgcolor_override"		"205 205 205 255"
 	}
-//	"ImgShadow"
-//	{
-//		"ControlName"			"ImagePanel"
-//		"fieldName"				"ImgShadow"
-//		"xpos"					"c282"	[$WIN32WIDE]
-//		"xpos"					"r102"	[!$WIN32WIDE]
-//		"ypos"					"338"
-//		"wide"					"10"
-//		"tall"					"10"
-//		"visible"				"1"
-//		"enabled"				"1"
-//		"image"					""
-//		"scaleimage"				"1"
-//		"zpos"					"2"
-//		//drawcolor_special_event_autoreplace
-//	}
 	"Shadow"
 	{
 		"ControlName"			"SliderControl"
 		"fieldName"				"Shadow"
-		"xpos"					"c286"	[$WIN32WIDE]
-		"xpos"					"r98"	[!$WIN32WIDE]
-		"ypos"					"315"
+		"xpos"					"c320"	[$WIN32WIDE]
+		"xpos"					"r64"	[!$WIN32WIDE]
+		"ypos"					"311"
 		"zpos"					"3"
-		"wide"					"90"// 滑块宽度
-		"tall"					"2"// 滑块高度
+		"wide"					"56"// 滑块宽度
+		"tall"					"6"
 		"visible"				"1"
 		"enabled"				"1"
 		"tabPosition"			"0"
@@ -1052,6 +1046,13 @@
 		"inverseFill"			"0"
 		"navUp"				"Flashlightconstant"
 		"navDown"			"Flashlightfov"
+		"PrgValue"
+		{
+			"ControlName"			"ContinuousProgressBar"
+			"fieldName"				"PrgValue"
+			"xpos"					"0"
+			"wide"					"56"
+		}
 		//button and label
 		"BtnDropButton"
 		{
@@ -1059,73 +1060,40 @@
 			"fieldName"				"BtnDropButton"
 			"visible"				"1"
 			"enabled"				"1"
-			"labeltext"				"光影子"
+			"labeltext"				" "
 			"style"					"smallbutton"
 			"ActivationType"		"1"
 			"OnlyActiveUser"		"1"
 		}
 	}
-	"Shadow2"
+	"FlashlightfovLabel"
 	{
-		"hide"					"1"
-		"ControlName"			"SliderControl"
-		"fieldName"				"Shadow"
-		"xpos"					"c286"	[$WIN32WIDE]
-		"xpos"					"r98"	[!$WIN32WIDE]
-		"ypos"					"315"
-		"zpos"					"3"
-		"wide"					"90"// 滑块宽度
-		"tall"					"2"// 滑块高度
+		"ControlName"			"Label"
+		"fieldName"				"FlashlightfovLabel"
+		"xpos"					"c282"	[$WIN32WIDE]
+		"xpos"					"r102"	[!$WIN32WIDE]
+		"ypos"					"321"
+		"wide"					"52"
+		"tall"					"16"
+		"zpos"					"4"
 		"visible"				"1"
 		"enabled"				"1"
-		"tabPosition"			"0"
-		"minValue"				"0"// 最小值
-		"maxValue"				"0"// 最大值
-		"stepSize"				"1"
-		"conCommand"			"cl_max_shadow_renderable_dist"
-		"inverseFill"			"0"
-		"navUp"				"Flashlightconstant"
-		"navDown"			"Flashlightfov"
-		//button and label
-		"BtnDropButton"
-		{
-			"hide"					"1"
-			"ControlName"			"L4D360HybridButton"
-			"fieldName"				"BtnDropButton"
-			"visible"				"1"
-			"enabled"				"1"
-			"labeltext"				"光影子"
-			"style"					"smallbutton"
-			"ActivationType"		"1"
-			"OnlyActiveUser"		"1"
-		}
+		"mouseinputenabled"		"0"
+		"font"					"DefaultVerySmall"
+		"textAlignment"			"west"
+		"labelText"				"光射角"
+		"fgcolor_override"		"205 205 205 255"
 	}
-//	"ImgFlashlightfov"
-//	{
-//		"ControlName"			"ImagePanel"
-//		"fieldName"				"ImgFlashlightfov"
-//		"xpos"					"c282"	[$WIN32WIDE]
-//		"xpos"					"r102"	[!$WIN32WIDE]
-//		"ypos"					"338"
-//		"wide"					"10"
-//		"tall"					"10"
-//		"visible"				"1"
-//		"enabled"				"1"
-//		"image"					""
-//		"scaleimage"				"1"
-//		"zpos"					"2"
-//		//drawcolor_special_event_autoreplace
-//	}
 	"Flashlightfov"
 	{
 		"ControlName"			"SliderControl"
 		"fieldName"				"Flashlightfov"
-		"xpos"					"c286"	[$WIN32WIDE]
-		"xpos"					"r98"	[!$WIN32WIDE]
-		"ypos"					"330"
+		"xpos"					"c320"	[$WIN32WIDE]
+		"xpos"					"r64"	[!$WIN32WIDE]
+		"ypos"					"326"
 		"zpos"					"3"
-		"wide"					"90"// 滑块宽度
-		"tall"					"2"// 滑块高度
+		"wide"					"56"// 滑块宽度
+		"tall"					"6"
 		"visible"				"1"
 		"enabled"				"1"
 		"tabPosition"			"0"
@@ -1136,6 +1104,13 @@
 		"inverseFill"			"0"
 		"navUp"				"Shadow"
 		"navDown"			"Flashlightfar"
+		"PrgValue"
+		{
+			"ControlName"			"ContinuousProgressBar"
+			"fieldName"				"PrgValue"
+			"xpos"					"0"
+			"wide"					"56"
+		}
 		//button and label
 		"BtnDropButton"
 		{
@@ -1143,73 +1118,40 @@
 			"fieldName"				"BtnDropButton"
 			"visible"				"1"
 			"enabled"				"1"
-			"labeltext"				"光射角"
+			"labeltext"				" "
 			"style"					"smallbutton"
 			"ActivationType"		"1"
 			"OnlyActiveUser"		"1"
 		}
 	}
-	"Flashlightfov2"
+	"FlashlightfarLabel"
 	{
-		"hide"					"1"
-		"ControlName"			"SliderControl"
-		"fieldName"				"Flashlightfov"
-		"xpos"					"c286"	[$WIN32WIDE]
-		"xpos"					"r98"	[!$WIN32WIDE]
-		"ypos"					"330"
-		"zpos"					"3"
-		"wide"					"90"// 滑块宽度
-		"tall"					"2"// 滑块高度
+		"ControlName"			"Label"
+		"fieldName"				"FlashlightfarLabel"
+		"xpos"					"c282"	[$WIN32WIDE]
+		"xpos"					"r102"	[!$WIN32WIDE]
+		"ypos"					"336"
+		"wide"					"52"
+		"tall"					"16"
+		"zpos"					"4"
 		"visible"				"1"
 		"enabled"				"1"
-		"tabPosition"			"0"
-		"minValue"				"100"// 最小值
-		"maxValue"				"100"// 最大值
-		"stepSize"				"1"
-		"conCommand"			"r_flashlightfov"
-		"inverseFill"			"0"
-		"navUp"				"Shadow"
-		"navDown"			"Flashlightfar"
-		//button and label
-		"BtnDropButton"
-		{
-			"hide"					"1"
-			"ControlName"			"L4D360HybridButton"
-			"fieldName"				"BtnDropButton"
-			"visible"				"1"
-			"enabled"				"1"
-			"labeltext"				"光射角"
-			"style"					"smallbutton"
-			"ActivationType"		"1"
-			"OnlyActiveUser"		"1"
-		}
+		"mouseinputenabled"		"0"
+		"font"					"DefaultVerySmall"
+		"textAlignment"			"west"
+		"labelText"				"光射程"
+		"fgcolor_override"		"205 205 205 255"
 	}
-//	"ImgFlashlightfar"
-//	{
-//		"ControlName"			"ImagePanel"
-//		"fieldName"				"ImgFlashlightfar"
-//		"xpos"					"c282"	[$WIN32WIDE]
-//		"xpos"					"r102"	[!$WIN32WIDE]
-//		"ypos"					"338"
-//		"wide"					"10"
-//		"tall"					"10"
-//		"visible"				"1"
-//		"enabled"				"1"
-//		"image"					""
-//		"scaleimage"				"1"
-//		"zpos"					"2"
-//		//drawcolor_special_event_autoreplace
-//	}
 	"Flashlightfar"
 	{
 		"ControlName"			"SliderControl"
 		"fieldName"				"Flashlightfar"
-		"xpos"					"c286"	[$WIN32WIDE]
-		"xpos"					"r98"	[!$WIN32WIDE]
-		"ypos"					"348"
+		"xpos"					"c320"	[$WIN32WIDE]
+		"xpos"					"r64"	[!$WIN32WIDE]
+		"ypos"					"341"
 		"zpos"					"3"
-		"wide"					"90"// 滑块宽度
-		"tall"					"2"// 滑块高度
+		"wide"					"56"// 滑块宽度
+		"tall"					"6"
 		"visible"				"1"
 		"enabled"				"1"
 		"tabPosition"			"0"
@@ -1219,7 +1161,14 @@
 		"conCommand"			"r_flashlightfar"
 		"inverseFill"			"0"
 		"navUp"				"Flashlightfov"
-		"navDown"			"SldGameVolume"
+		"navDown"			"BtnFlashlightSave"
+		"PrgValue"
+		{
+			"ControlName"			"ContinuousProgressBar"
+			"fieldName"				"PrgValue"
+			"xpos"					"0"
+			"wide"					"56"
+		}
 		//button and label
 		"BtnDropButton"
 		{
@@ -1227,43 +1176,129 @@
 			"fieldName"				"BtnDropButton"
 			"visible"				"1"
 			"enabled"				"1"
-			"labeltext"				"光射程"
+			"labeltext"				" "
 			"style"					"smallbutton"
 			"ActivationType"		"1"
 			"OnlyActiveUser"		"1"
 		}
 	}
-	"Flashlightfar2"
+	// The native caption highlights with its parent while the transparent track handles the full hit area.
+	"BtnFlashlightSave"
 	{
-		"hide"					"1"
 		"ControlName"			"SliderControl"
-		"fieldName"				"Flashlightfar"
-		"xpos"					"c286"	[$WIN32WIDE]
-		"xpos"					"r98"	[!$WIN32WIDE]
-		"ypos"					"348"
-		"zpos"					"3"
-		"wide"					"90"// 滑块宽度
-		"tall"					"2"// 滑块高度
+		"fieldName"				"BtnFlashlightSave"
+		"xpos"					"c274"	[$WIN32WIDE]
+		"xpos"					"r110"	[!$WIN32WIDE]
+		"ypos"					"349"
+		"wide"					"38"
+		"tall"					"25"
+		"zpos"					"6"
 		"visible"				"1"
 		"enabled"				"1"
-		"tabPosition"			"0"
-		"minValue"				"950"// 最小值
-		"maxValue"				"950"// 最大值
+		"tabPosition"			"1"
+		"navLeft"				"BtnFlashlightDefaults"
+		"navRight"				"BtnFlashlightDefaults"
+		"navUp"					"Flashlightfar"
+		"navDown"				"SldGameVolume"
+		"minValue"				"0"
+		"maxValue"				"1"
 		"stepSize"				"1"
-		"conCommand"			"r_flashlightfar"
-		"inverseFill"			"0"
-		"navUp"				"Flashlightfov"
-		"navDown"			"SldGameVolume"
-		//button and label
+		"conCommand"			"oldcat_flashlight_save"
+		"PnlDefaultMark"
+		{
+			"ControlName"			"Panel"
+			"fieldName"				"PnlDefaultMark"
+			"alpha"					"0"
+		}
+		"PrgValue"
+		{
+			"ControlName"			"ContinuousProgressBar"
+			"fieldName"				"PrgValue"
+			"xpos"					"0"
+			"ypos"					"0"
+			"wide"					"f0"
+			"tall"					"25"
+			"alpha"					"0"
+		}
 		"BtnDropButton"
 		{
-			"hide"					"1"
 			"ControlName"			"L4D360HybridButton"
 			"fieldName"				"BtnDropButton"
+			"xpos"					"8"
+			"ypos"					"5"
+			"zpos"					"0"
+			"wide"					"30"
+			"tall"					"20"
 			"visible"				"1"
 			"enabled"				"1"
-			"labeltext"				"光射程"
-			"style"					"smallbutton"
+			"mouseinputenabled"		"0"
+			"keyboardinputenabled"	"0"
+			"textAlignment"			"west"
+			"labelText"				"保存"
+			"tooltiptext"			""
+			"style"					"SmallButton"
+			"paintborder"			"0"
+			"paintbackground"		"0"
+			"ActivationType"		"1"
+			"OnlyActiveUser"		"1"
+		}
+	}
+	"BtnFlashlightDefaults"
+	{
+		"ControlName"			"SliderControl"
+		"fieldName"				"BtnFlashlightDefaults"
+		"xpos"					"c317"	[$WIN32WIDE]
+		"xpos"					"r67"	[!$WIN32WIDE]
+		"ypos"					"349"
+		"wide"					"67"
+		"tall"					"25"
+		"zpos"					"6"
+		"visible"				"1"
+		"enabled"				"1"
+		"tabPosition"			"1"
+		"navLeft"				"BtnFlashlightSave"
+		"navRight"				"BtnFlashlightSave"
+		"navUp"					"Flashlightfar"
+		"navDown"				"SldGameVolume"
+		"minValue"				"0"
+		"maxValue"				"1"
+		"stepSize"				"1"
+		"conCommand"			"oldcat_flashlight_defaults"
+		"PnlDefaultMark"
+		{
+			"ControlName"			"Panel"
+			"fieldName"				"PnlDefaultMark"
+			"alpha"					"0"
+		}
+		"PrgValue"
+		{
+			"ControlName"			"ContinuousProgressBar"
+			"fieldName"				"PrgValue"
+			"xpos"					"0"
+			"ypos"					"0"
+			"wide"					"f0"
+			"tall"					"25"
+			"alpha"					"0"
+		}
+		"BtnDropButton"
+		{
+			"ControlName"			"L4D360HybridButton"
+			"fieldName"				"BtnDropButton"
+			"xpos"					"9"
+			"ypos"					"5"
+			"zpos"					"0"
+			"wide"					"50"
+			"tall"					"20"
+			"visible"				"1"
+			"enabled"				"1"
+			"mouseinputenabled"		"0"
+			"keyboardinputenabled"	"0"
+			"textAlignment"			"east"
+			"labelText"				"恢复默认值"
+			"tooltiptext"			""
+			"style"					"SmallButton"
+			"paintborder"			"0"
+			"paintbackground"		"0"
 			"ActivationType"		"1"
 			"OnlyActiveUser"		"1"
 		}
