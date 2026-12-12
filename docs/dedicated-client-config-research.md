@@ -35,7 +35,21 @@ Valve 的 The Last Stand 更新让游戏主机在基础地图脚本之后运行�
 
 自行运营的社区专服可用 SourceMod 的 `OnClientPutInServer` 检测服务端玩家进入游戏。它没有给客户端资源注册回调，也不能证明该玩家的本地 GameUI 已完成进图。Valve 对服务器执行客户端受限命令有明确限制，隔离客户端日志中观察到了 `FCVAR_SERVER_CAN_EXECUTE` 的拒绝。SourceMod 的 `FakeClientCommand` 仅在服务器执行命令。Valve 另有客户端插件接口，未签名插件要求以 `-insecure` 启动，无法进入安全服务器。 [SourceMod 入服回调](https://www.sourcemod.net/new-api/clients/OnClientPutInServer) · [SourceMod FakeClientCommand](https://www.sourcemod.net/new-api/console/FakeClientCommand) · [Valve 对服务器下发受限命令的更新](https://store.steampowered.com/oldnews/4805) · [Valve 客户端插件公告](https://store.steampowered.com/oldnews/4672)
 
+在 L4D2 2.2.4.3 原版客户端上，SourceMod 1.12 的 `QueryClientConVar` 成功读回亮度、阴影、角度和射程的实际值。用 `SendConVarValue` 设置 `r_flashlightfov` 时，客户端报告该变量缺少 `FCVAR_REPLICATED`，角度保持 `53`。服务端发送 `gameui_activate`、`condump` 和 `host_writeconfig` 时，客户端报告 `FCVAR_SERVER_CAN_EXECUTE` 阻止了这三条命令。存档目标是玩家本机的 `left4dead2/ems/oldcat_flashlight.cfg`，尚未找到服务端插件能调用的本机写回入口。 [QueryClientConVar](https://sm.alliedmods.net/new-api/convars/QueryClientConVar) · [SendConVarValue](https://sm.alliedmods.net/new-api/convars/SendConVarValue)
+
 事件定义可从原版 `left4dead2/pak01_dir.vpk` 复查。其 `resource/serverevents.res` 将 `player_connect_full` 描述为玩家发送连接流程的最后一条消息，参数是 `userid` 和 `index`。`resource/modevents.res` 将 `player_first_spawn` 描述为玩家在本任务首次出生，参数是 `userid`、`map_name` 和 `isbot`，并且 `round_start_post_nav` 没有玩家参数。原版客户端的 `net_dumpeventstats` 有前两个事件的入站计数。事件定义和计数都没有提供 VPK 的客户端代码入口。
+
+### L4N 的地图加载时机
+
+L4N 2.58.0 的 VPK Overlay 在 `MapLoad` 或 `MissionChange` 时更新挂载。配置 `l4n_output_loading_time 1` 后，L4N 会在加载末尾输出 `Finished loading in … seconds`。实测首次进专服和重载同一张图时，这行都排列在游戏的 `OnLevelLoadingFinished( No Error, )` 前一行。在同名地图重载中，文件系统打开 Overlay 包的时间比 L4N 的加载结束日志早约 3.7 秒。加载画面读取本机手电筒资源还要更早，两次进图后的四项实值都是 `0 / 3000 / 53 / 750`。
+
+另一次隔离测试中，外部探针从玩家本机的 `oldcat_flashlight.cfg` 取值，在 L4N 和 GameUI 都报告加载结束后等待 250 毫秒，再向本机控制台提交四条 `l4n_cvar`。首次进服和重载同一张图都先测得游戏默认值，随后四项实值恢复为存档的 `0.55 / 35 / 135 / 1650`。整个过程无需打开暂停菜单。
+
+原版 L4D2 2.2.4.3 客户端加载 L4N 后，`exec` 仍找不到 VPK 内的测试 `.cfg`。L4N 的 SDK 示例从 `bin/neko/plugins/` 加载 DLL，公开接口未提供地图加载完成回调。现有文档和实测中，尚未找到能让 VPK 在该信号后调用 `l4n_cvar` 或写回本机存档的接口。 [L4N 作者发布页](https://steamcommunity.com/sharedfiles/filedetails/?id=3558049615) · [2.58.0 文档和 SDK 存档](https://github.com/STC214/l4n-releases/releases/tag/L4N_v2.58.0)
+
+随当前 VPK 分发的可选 `oldcat_flashlight_l4n.dll` 由 L4N 加载。它在客户端游戏线程监听地图事件，并等到客户端完成进图后应用本机存档。暂停菜单的「保存」会更新原有 `.cfg` 和手动「读取」使用的 `.res`。VPK 内的 DLL 供解包安装，实际的加载路径为游戏根目录下的 `bin/neko/plugins/`。 [安装说明](../README.md#l4n-自动读取和联机保存)
+
+在 Windows 上用 L4N 2.58.0 连接 `sv_cheats 0` 的隔离专服，验证了首次进服、重载同名地图、同战役换章和跨战役切图。一次暂停菜单「保存」写入四项实际值 `0.75 / 2250 / 111 / 2480`，之后的未保存调整只在当前地图生效。每次加载完成后重新应用当时的本机存档。
 
 ## 已核实的行为
 

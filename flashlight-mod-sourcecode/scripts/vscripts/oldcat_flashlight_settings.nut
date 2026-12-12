@@ -144,6 +144,9 @@ if ("OldcatFlashlightSettings" in getroottable())
         if (player == null)
             return;
 
+        if (Convars.GetClientConvarValue("oldcat_flashlight_l4n_active", player.GetEntityIndex()) == "1")
+            return;
+
         if (!menuControlsInitialized) {
             SendToConsole("setinfo " + saveRequest + " 0");
             menuControlsInitialized = true;

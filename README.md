@@ -1,10 +1,25 @@
 # Oldcat Flashlight
 
-1. 将 [oldcat-flashlight.vpk](dist/oldcat-flashlight.vpk) 放进游戏的 `left4dead2/addons/`，替换旧版，然后从 Steam 正常启动游戏。
-2. 开一次单人战役或自己开的本地房。Mod 会把旧的 `left4dead2/ems/oldcat_flashlight.cfg` 转成专服菜单可读取的本机资源。没有旧档时使用 Mod 默认值。在本地房调好参数后点「保存」，两份文件都会更新。
-3. 进专服后按 Esc，点「读取」。客户端会应用本机的 `oldcat_flashlight_profile.res`，提示页会列出新生成的存档数值，或在未读取到存档时提示先开一次本地游戏。按 Esc 返回。若滑块仍显示原来的位置，回到游戏再打开暂停菜单即可刷新显示。换章之后可以再点一次「读取」。
-4. 单人战役、本地房和专服都可以点「恢复默认」应用原模组的默认值，再按 Esc 返回。要保存这组值，请在本地游戏中再点「保存」。
+## L4N 自动读取和联机保存
 
-专服和当前游戏模式需要允许客户端 UI 资源覆盖。在专服的手动调整只在当前游戏中生效。要更新本机存档，请在单人战役或自己开的本地房保存。
+1. 安装 L4N，然后订阅工坊版或将 [oldcat-flashlight.vpk](dist/oldcat-flashlight.vpk) 放入 `left4dead2/addons/`。使用一个 VPK 即可。
+2. 退出游戏，将 [oldcat_flashlight_l4n.dll](dist/oldcat_flashlight_l4n.dll) 复制到游戏根目录下的 `bin/neko/plugins/`。工坊版也内含同一个 DLL，可以从 `left4dead2/addons/workshop/` 下对应的 VPK 中解包 `bin/neko/plugins/oldcat_flashlight_l4n.dll`。订阅后需要手动复制一次。
+3. 通过 Steam 启动游戏。进图和换图后自动应用本机存档。调好滑块后点暂停菜单的「保存」，联机时也可更新本机档案。
+
+存档路径为 `left4dead2/ems/oldcat_flashlight.cfg`，兼容已有存档。第一次载入时，如果没有存档，插件会创建一份默认设置。「读取」可以随时重新应用存档，「恢复默认」应用原模组的默认值。专服和当前游戏模式需要允许客户端加载此 VPK 的菜单资源。
+
+## 只安装 VPK
+
+先在单人战役或自己开的本地房调好参数，点「保存」。进入专服后，按 Esc 点「读取」应用同一份本机存档，切图后可以再读一次。「恢复默认」在专服也可使用。若滑块还显示旧位置，返回游戏后重开暂停菜单即可刷新。
+
+## 构建发布包
+
+使用 Visual Studio 的 **x86 Native Tools Command Prompt** 和 Python 3。`--source-sdk` 指向 AlliedModders HL2SDK 的 `l4d2` 分支，`--l4n-sdk` 指向 L4N 中含 `l4n_plugin.h` 的目录。 [HL2SDK 源码](https://github.com/alliedmodders/hl2sdk/tree/l4d2)
+
+```powershell
+py -3 scripts/build-release.py --source-sdk C:\path\to\hl2sdk-l4d2 --l4n-sdk "C:\path\to\Left 4 Dead 2\bin\neko\plugins"
+```
+
+脚本会重新生成 `dist/oldcat_flashlight_l4n.dll` 和包含同一 DLL 的 `dist/oldcat-flashlight.vpk`。
 
 [专服加载时序和原版实测](docs/dedicated-client-config-research.md)
