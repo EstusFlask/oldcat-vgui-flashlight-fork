@@ -3,8 +3,8 @@ if ("OldcatFlashlightSettings" in getroottable())
 
 ::OldcatFlashlightSettings <- {
     configFile = "oldcat_flashlight.cfg",
+    menuProfileFile = "oldcat_flashlight_profile.res",
     saveRequest = "oldcat_flashlight_save",
-    defaultsRequest = "oldcat_flashlight_defaults",
     menuControlsInitialized = false,
     requestsInProgress = {},
     actionListener = null,
@@ -40,6 +40,43 @@ if ("OldcatFlashlightSettings" in getroottable())
         return FileToString(configFile) == contents;
     },
 
+    function ProfileSlider(field, convar, lower, upper) {
+        return format(
+            "\t\"%s\"\n\t{\n\t\t\"ControlName\" \"SliderControl\"\n\t\t\"fieldName\" \"%s\"\n"
+            + "\t\t\"visible\" \"0\"\n\t\t\"enabled\" \"0\"\n\t\t\"wide\" \"1\"\n\t\t\"tall\" \"1\"\n"
+            + "\t\t\"minValue\" \"%.6f\"\n\t\t\"maxValue\" \"%.6f\"\n\t\t\"stepSize\" \"0.01\"\n"
+            + "\t\t\"conCommand\" \"%s\"\n\t}\n",
+            field, field, lower, upper, convar
+        );
+    },
+
+    function WriteMenuProfile(values) {
+        local resource = "\"OldcatFlashlightProfile\"\n{\n";
+        local summary = "";
+        foreach (index, setting in settings) {
+            local target = LimitValue(values[setting.name], setting);
+            if (index > 0)
+                summary += " / ";
+            summary += format("%.6g", target);
+            // The first control caps the current value and the second raises it to the saved value.
+            local lower = setting.minValue < target - 0.01 ? setting.minValue : target - 0.01;
+            local upper = setting.maxValue > target + 0.01 ? setting.maxValue : target + 0.01;
+            resource += ProfileSlider(format("OldcatCeiling%d", index), setting.name, lower, target);
+            resource += ProfileSlider(format("OldcatFloor%d", index), setting.name, target, upper);
+        }
+        resource += format(
+            "\t\"FlashlightProfileValues\"\n\t{\n\t\t\"labelText\" \"存档（亮度 / 阴影 / 角度 / 射程）  %s\"\n\t}\n",
+            summary
+        );
+        resource += "}\n";
+        if (FileToString(menuProfileFile) == resource)
+            return;
+
+        StringToFile(menuProfileFile, resource);
+        if (FileToString(menuProfileFile) != resource)
+            printl("[Oldcat Flashlight] Could not update ems/" + menuProfileFile);
+    },
+
     function Load() {
         local contents = FileToString(configFile);
         local values = Defaults();
@@ -57,6 +94,7 @@ if ("OldcatFlashlightSettings" in getroottable())
             }
         }
         Apply(values);
+        WriteMenuProfile(values);
     },
 
     function Apply(values) {
@@ -72,7 +110,11 @@ if ("OldcatFlashlightSettings" in getroottable())
                 return false;
             values[setting.name] <- LimitValue(value, setting);
         }
-        return WriteConfig(values);
+        if (!WriteConfig(values))
+            return false;
+
+        WriteMenuProfile(values);
+        return true;
     },
 
     function HasMenuRequest(name, player) {
@@ -81,11 +123,6 @@ if ("OldcatFlashlightSettings" in getroottable())
             return false;
         local request = Convars.GetFloat(name);
         return request != null && request > 0.0;
-    },
-
-    function ClearMenuRequests() {
-        SendToConsole("setinfo " + saveRequest + " 0");
-        SendToConsole("setinfo " + defaultsRequest + " 0");
     },
 
     function TakeMenuRequest(name, player) {
@@ -108,27 +145,18 @@ if ("OldcatFlashlightSettings" in getroottable())
             return;
 
         if (!menuControlsInitialized) {
-            ClearMenuRequests();
+            SendToConsole("setinfo " + saveRequest + " 0");
             menuControlsInitialized = true;
             return;
         }
 
-        local restore = TakeMenuRequest(defaultsRequest, player);
-        local save = TakeMenuRequest(saveRequest, player);
-        if (!restore && !save)
+        if (!TakeMenuRequest(saveRequest, player))
             return;
 
-        if (restore) {
-            Apply(Defaults());
-            ClientPrint(player, 3, "已恢复原模组的手电筒默认值。要保留这组值，请再点保存。");
-        }
-
-        local saved = !save || Save();
-        if (save) {
-            local message = saved ? "手电筒设置已写入 CFG。" : "手电筒设置保存失败，请检查 ems 目录的写入权限。";
-            ClientPrint(player, 3, message);
-        }
-        // Refresh the sliders after clearing the requests and applying the changes.
+        local saved = Save();
+        local message = saved ? "手电筒设置已写入 CFG。" : "手电筒设置保存失败，请检查 ems 目录的写入权限。";
+        ClientPrint(player, 3, message);
+        // Refresh the sliders after saving and clearing the request.
         SendToConsole("ui_reloadscheme");
         SendToConsole(saved ? "playgamesound VGUI_button.release" : "playgamesound ScavengeSB.RoundTimeIncrement");
     },
